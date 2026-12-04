@@ -1,0 +1,219 @@
+{
+  "welcome": {
+    "title": "Bienvenido a {programName}",
+    "noTabs": "No hay ninguna pestaña. Añade pestañas pulsando en {addTab} a la derecha",
+    "linuxDetected": "Parece que usas Linux...",
+    "linuxGuide1": "Para reproducir sonidos selecciona el programa que deseas usar en la esquina superior derecha.",
+    "linuxGuide2": "No hace falta que cambies tu dispositivo de salida en ningun sitio.",
+    "windowsDetected": "Hemos detectado que estás usando Windows.",
+    "windowsGuide1": "Presta atención a las instrucciones de instalación {seenOnWebsite}",
+    "windowsGuide2": "tambien visto en nuestra página web"
+  },
+  "actions": {
+    "stop": "Detener",
+    "addTab": "Añadir pestaña nueva",
+    "reloadSounds": "Recargar",
+    "refresh": "Actualizar",
+    "appPassThrough": "Pasar a traves de",
+    "playlistMode": "Modo lista de reproducción",
+    "yes": "Sí",
+    "off": "Apagado",
+    "shuffle": "Aleatorio",
+    "confirmation": "Confirmación",
+    "openFolder": "Abrir Carpeta",
+    "ignore": "Ignorar",
+    "dismiss": "Descartar",
+    "search": "Buscar",
+    "play": "Reproducir",
+    "no": "No",
+    "on": "Encendido"
+  },
+  "outputApp": "Aplicación de salida",
+  "outputDevice": "Dispositivo de salida",
+  "removeTab": {
+    "question": "Estás seguro que quieres cerrar la pestaña {tabName}?"
+  },
+  "deleteSound": {
+    "delete": "Borrar",
+    "question": "Estás seguro que quieres eliminar el sonido {soundName}?"
+  },
+  "empty": {
+    "noFavorites": "No tienes ningún sonido favorito. Añade algunos para mostrarlos aquí :)",
+    "noSounds": "No se han encontrado sonidos compatibles en la carpeta {path}. Los formatos admitidos son mp3, wav o flac",
+    "nothingToShow": "No hay nada a mostrar"
+  },
+  "favorites": {
+    "title": "Favoritos",
+    "favorite": "Favorito"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "tabHotkeysOnly": "Atajos sólo para la pestaña actual",
+    "viewMode": {
+      "title": "Modo de vista",
+      "listView": "Vista en Lista",
+      "gridView": "Vista en cuadrícula",
+      "launchpadMode": "Emulación de Launchpad"
+    },
+    "allowOverlapping": "Permitir superposición de sonido",
+    "deleteToTrash": "Mover a la papelera",
+    "minimizeToTray": "Minimizar a la bandeja del sistema",
+    "muteDuringPlayback": "Silenciar micrófono durante la reproducción",
+    "theme": {
+      "title": "Tema",
+      "system": "Sistema",
+      "dark": "Oscuro",
+      "light": "Claro (Por si te quieres quedar ciego)"
+    },
+    "audioBackend": "Backend de audio",
+    "allowMultipleOutputs": "Permitir varias aplicaciones de salida",
+    "pushToTalkKeys": "Teclas \"pulsar-para-hablar\"",
+    "language": "Anulación de idioma",
+    "stopHotkey": "Detener atajo",
+    "useAsDefaultDevice": "Usar como dispositivo predeterminado"
+  },
+  "tray": {
+    "show": "Mostrar ventana",
+    "hide": "Ocultar ventana",
+    "exit": "Salir"
+  },
+  "customVolume": {
+    "context": "Establecer volumen personalizado",
+    "setFor": "Establecer volumen para {soundName}"
+  },
+  "noAudioBackend": {
+    "choose": "Por favor, elija uno a continuación",
+    "title": "No se ha encontrado ningún sonido secundario",
+    "notDetected": "No logramos detectar un backend de audio compatible en tu sistema."
+  },
+  "hotkeys": {
+    "title": "Definir atajo",
+    "hotkey": "Atajo",
+    "setFor": "Definir atajo para {soundName}"
+  },
+  "input": {
+    "ctrl": "ctrl",
+    "shift": "Shift",
+    "leftClick": "Clic izquierdo",
+    "rightClick": "Clic Derecho",
+    "enter": "Enter",
+    "arrowKeys": "Teclas de dirección",
+    "space": "Barra espaciadora"
+  },
+  "windows": {
+    "automaticSetup": "Configurar automáticamente",
+    "detectedMisconfiguration": "Se detectó una configuración errónea con VB-Cable",
+    "setUpNow": "Configurar ahora",
+    "badConfiguration": "Mala configuración detectada",
+    "virtualAudioCableMisconfiguration": "Detectamos que tu Virtual Audio Cable no está correctamente configurado.",
+    "selectMic": "Por favor conecta tu micrófono y procede",
+    "administrativePrivilegesNeeded": "¡Se necesitan privilegios administrativos!",
+    "restartAsAdmin": "Reiniciar como administrador"
+  },
+  "errors": {
+    "9": "Fallo al establecer la tecla de acceso rápido",
+    "3": "Fallo al repetir",
+    "0": "Fallo al reproducir",
+    "1": "Fallo al adelantar",
+    "2": "Fallo al pausar",
+    "4": "Fallo al resumir",
+    "6": "Sonido no encontrado",
+    "7": "La carpeta no existe",
+    "8": "La pestaña no existe",
+    "11": "Fallo al mover hacia atrás",
+    "13": "Fallo al revertir fuente por defecto",
+    "10": "No se pudo iniciar la transferencia",
+    "14": "Error al establecer la fuente predeterminada",
+    "backendFunctionMissing": "Falta la función de plataforma: {functionName}",
+    "5": "No se pudo mover a la papelera",
+    "12": "No se pudo aplazar la transferencia",
+    "15": "youtube-dl no encontrado",
+    "16": "URL invalida",
+    "17": "No se pudo procesar youtube-dl JSON",
+    "18": "Error desconocido de youtube-dl",
+    "19": "Error al eliminar el archivo",
+    "20": "Error al silenciar",
+    "21": "Error al establecer un volumen personalizado",
+    "error": "Error"
+  },
+  "help": {
+    "visitOurWebsite": "Visita nuestra página web",
+    "title": "Ayuda",
+    "search": {
+      "search": "buscar",
+      "text": "Presiona {ctrl} + {f} para {search}"
+    },
+    "play": {
+      "text": "{leftClick} para {play}",
+      "play": "reproducir"
+    },
+    "options": {
+      "text": "{rightClick} para {moreOptions}",
+      "moreOptions": "mostrar más opciones"
+    },
+    "togglePlayback": {
+      "text": "Presiona {space} para {playPause}",
+      "playPause": "pausa/reanuda los sonidos que se están reproduciendo actualmente"
+    },
+    "appPassThrough": {
+      "text": "Presiona {ctrl} + {g} para {mostrar}",
+      "show": "configuración de transferencia"
+    },
+    "reloadSounds": {
+      "text": "Presiona {ctrl} + {r} para {reload}",
+      "reload": "recargar la pestaña actual"
+    },
+    "supportUs": "Soportanos",
+    "joinOurDiscord": "Únete a nuestro Discord",
+    "viewSourceCode": "Mira el código fuente"
+  },
+  "downloader": {
+    "title": "Descargador",
+    "placeholder": "Ingresa un link",
+    "converting": "Convirtiendo",
+    "notAvailable": "{youtube-dl} y/o {ffmpeg} no están instalados",
+    "installNow": "Instalar ahora",
+    "progress": "Progreso",
+    "eta": "Tiempo estimado",
+    "cancelDownload": "Cancelar Descarga",
+    "startDownload": "Comenzar descarga",
+    "success": "Se descargó exítosamente: {title}",
+    "close": "Cerrar"
+  },
+  "update": {
+    "yourVersion": "Tu versión",
+    "title": "¡Una actualización está disponible!",
+    "latestVersion": "Última versión",
+    "updateNow": "Actualizar ahora",
+    "ignore": "Ignorar"
+  },
+  "volume": {
+    "local": "Volumen local",
+    "remote": "Volumen remoto",
+    "sync": "Sincronizar volúmenes"
+  },
+  "appPassThrough": {
+    "noAppsFound": "No se encontraron aplicaciones",
+    "noOutputSelected": "Tienes que tener seleccionada una aplicación de salida",
+    "title": "Paso de la aplicación"
+  },
+  "search": {
+    "typeToSearch": "Escribe para buscar",
+    "noResultsFound": "No se encontraron resultados",
+    "changeSelection": "{arrowKeys} para cambiar la selección",
+    "jumpToSelected": "{enter} para saltar al sonido seleccionado",
+    "playSelected": "{shift} + {enter} para reproducir el sonido seleccionado"
+  },
+  "sort": {
+    "title": "Ordenar",
+    "modifiedAscending": "Orden ascendente modificado",
+    "modifiedDescending": "Orden descendente modificado",
+    "alphabeticalAscending": "Orden alfabetico ascendente",
+    "alphabeticalDescending": "Orden alfabetico descendente"
+  },
+  "systemInfo": {
+    "title": "Información del sistema",
+    "description": "Adjunta esta información cuando crees un reporte de bug",
+    "copyToClipboard": "Copiar al portapapeles"
+  }
+}

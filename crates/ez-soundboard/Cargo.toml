@@ -1,0 +1,93 @@
+[package]
+name = "ez-soundboard"
+description = "Light soundboard: plays sounds to you and into your mic"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+# The .deb (`scripts/dev.sh scripts/build-deb.sh`). `$auto` are the libraries the binary links;
+# the window system's libraries are loaded at run time (winit, glutin), so they are named here,
+# and `pipewire` brings the client modules and client.conf libpipewire needs to connect.
+[package.metadata.deb]
+maintainer = "ez-soundboard developers <ez-soundboard@users.noreply.github.com>"
+copyright = "2026 ez-soundboard contributors"
+license-file = "packaging/copyright"
+changelog = "packaging/changelog"
+extended-description = """\
+Click a button or press a key, and a sound plays to you and, through a virtual \
+microphone called \"ez-soundboard mic\", to the people in your call. It continues \
+Soundux as a light Rust program with no web view. Needs PipeWire."""
+section = "sound"
+priority = "optional"
+depends = "$auto, pipewire, libx11-6, libx11-xcb1, libxcursor1, libxrandr2, libxi6, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libwayland-cursor0, libwayland-egl1, libegl1, libgl1"
+recommends = "wireplumber, xdg-desktop-portal"
+assets = [
+    ["target/release/ez-soundboard", "usr/bin/", "755"],
+    ["packaging/ez-soundboard.desktop", "usr/share/applications/", "644"],
+    ["packaging/ez-soundboard.svg", "usr/share/icons/hicolor/scalable/apps/", "644"],
+    ["packaging/ez-soundboard.1", "usr/share/man/man1/", "644"],
+    ["../../CREDITS.md", "usr/share/doc/ez-soundboard/", "644"],
+    ["../../README.md", "usr/share/doc/ez-soundboard/", "644"],
+]
+
+[dependencies]
+eframe = { version = "0.33", default-features = false, features = ["accesskit", "glow", "default_fonts", "x11", "wayland"] }
+ezsb-audio = { path = "../ezsb-audio" }
+ezsb-core = { path = "../ezsb-core" }
+ezsb-hotkeys = { path = "../ezsb-hotkeys" }
+interprocess = "2.4"
+# Unpacking the VB-CABLE driver pack downloaded at the click (src/cable_setup.rs). Already
+# in the build through the PNG decoder.
+flate2 = "1"
+# Downloading VB-CABLE's driver pack at the "Set up the mic" click (src/download.rs), the
+# app's only network use: blocking (no async runtime), TLS through rustls with ring and
+# Mozilla's roots built in (no OpenSSL, no DLL beside the exe), no gzip, no telemetry.
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+# Checking the downloaded pack against its pinned SHA256. Pure Rust.
+sha2 = { version = "0.10", default-features = false }
+# Which window system the window runs on (it can't hide on Wayland). Already in through eframe.
+raw-window-handle = "0.6"
+# The folder dialog through the desktop portal (D-Bus): no GTK. Windows' own dialog there.
+rfd = { version = "0.18.0", default-features = false, features = ["xdg-portal"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# The desktop's light or dark setting through the desktop portal (D-Bus). All three are
+# already in the build through the accessibility bridge (no new crates); async-io and
+# futures-lite run the portal's connection on the theme thread instead of one of zbus's own.
+async-io = "2"
+futures-lite = "2"
+zbus = { version = "5", default-features = false, features = ["async-io"] }
+# The tray icon: a StatusNotifierItem over D-Bus, no GTK. On async-io, the runtime zbus
+# already uses here (no tokio; async-io is above).
+ksni = { version = "0.3.7", default-features = false, features = ["async-io"] }
+# Catching the quit signals (src/signals.rs); already in the build through other crates.
+libc = "0.2"
+# Opening the window through XWayland on Wayland with "Close to tray" on (src/tray.rs);
+# eframe's own window library, already in the build with its x11 feature.
+winit = { version = "0.30", default-features = false, features = ["x11"] }
+
+[target.'cfg(windows)'.dependencies]
+# The tray icon in the notification area, with its menu.
+tray-icon = { version = "0.26.1", default-features = false }
+# The tray icon's message loop, and the command line's output reaching the console it was
+# typed in. The version tray-icon already brings in.
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_System_Com", "Win32_System_Console", "Win32_System_Registry", "Win32_System_Threading", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+# The command pipe's security descriptor, as interprocess takes it. The version
+# interprocess already brings in.
+widestring = "1"
+
+[dev-dependencies]
+egui_kittest = "0.33"
+# The packaging test reads the AppStream metainfo as XML.
+xml-rs = "0.8"
+# The release workflow test parses publish/github/release.yml.
+serde_yaml_ng = "0.10"
+# The YAML check reads each document of a multi-document file.
+serde = "1"
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+# The tray tests: a stand-in desktop tray on a private session bus, and closing the window
+# as a window manager would.
+x11rb = "0.13"
+zbus = "5.19"

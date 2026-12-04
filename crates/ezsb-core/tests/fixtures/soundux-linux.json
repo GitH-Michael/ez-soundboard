@@ -1,0 +1,198 @@
+{
+  "data": {
+    "height": 600,
+    "width": 900,
+    "soundIdCounter": 12,
+    "tabs": [
+      {
+        "id": 0,
+        "name": "Memes",
+        "path": "/home/ada/Sounds/Memes",
+        "sortMode": 2,
+        "sounds": [
+          {
+            "id": 1,
+            "name": "airhorn",
+            "path": "/home/ada/Sounds/Memes/airhorn.mp3",
+            "hotkeys": [37, 50, 38],
+            "hotkeySequence": "Control_L + Shift_L + a",
+            "isFavorite": true,
+            "localVolume": 80,
+            "remoteVolume": 80,
+            "modifiedDate": 1700000001
+          },
+          {
+            "id": 2,
+            "name": "bruh",
+            "path": "/home/ada/Sounds/Memes/bruh.ogg",
+            "hotkeys": [67],
+            "hotkeySequence": "F1",
+            "isFavorite": false,
+            "localVolume": null,
+            "remoteVolume": null,
+            "modifiedDate": 1700000002
+          },
+          {
+            "id": 3,
+            "name": "drum",
+            "path": "/home/ada/Sounds/Memes/drum.wav",
+            "hotkeys": [64, 52],
+            "hotkeySequence": "Alt_L + y",
+            "isFavorite": false,
+            "localVolume": null,
+            "remoteVolume": null,
+            "modifiedDate": 1700000003
+          },
+          {
+            "id": 4,
+            "name": "numpad",
+            "path": "/home/ada/Sounds/Memes/numpad.wav",
+            "hotkeys": [87],
+            "hotkeySequence": "KP_1",
+            "isFavorite": true,
+            "localVolume": null,
+            "remoteVolume": null,
+            "modifiedDate": 1700000004
+          },
+          {
+            "id": 5,
+            "name": "chord",
+            "path": "/home/ada/Sounds/Memes/chord.wav",
+            "hotkeys": [38, 39],
+            "hotkeySequence": "a + s",
+            "isFavorite": false,
+            "localVolume": null,
+            "remoteVolume": null,
+            "modifiedDate": 1700000005
+          },
+          {
+            "id": 6,
+            "name": "nested",
+            "path": "/home/ada/Sounds/Memes/old/nested.mp3",
+            "hotkeys": [68],
+            "hotkeySequence": "F2",
+            "isFavorite": false,
+            "localVolume": null,
+            "remoteVolume": null,
+            "modifiedDate": 1700000006
+          },
+          {
+            "id": 7,
+            "name": "loud",
+            "path": "/home/ada/Sounds/Memes/loud.mp3",
+            "hotkeys": [],
+            "hotkeySequence": "",
+            "isFavorite": false,
+            "localVolume": 30,
+            "remoteVolume": 100,
+            "modifiedDate": 1700000007
+          },
+          {
+            "id": 8,
+            "name": "mouse",
+            "path": "/home/ada/Sounds/Memes/mouse.wav",
+            "hotkeys": [3],
+            "hotkeySequence": "KEY_3",
+            "isFavorite": false,
+            "localVolume": null,
+            "remoteVolume": null,
+            "modifiedDate": 1700000008
+          },
+          {
+            "id": 9,
+            "name": "plain",
+            "path": "/home/ada/Sounds/Memes/plain.wav",
+            "hotkeys": [],
+            "hotkeySequence": "",
+            "isFavorite": false,
+            "localVolume": null,
+            "remoteVolume": null,
+            "modifiedDate": 1700000009
+          },
+          {
+            "id": 10,
+            "name": "unnamed",
+            "path": "/home/ada/Sounds/Memes/unnamed.wav",
+            "hotkeys": [105, 24],
+            "modifiedDate": 1700000010
+          },
+          {
+            "id": 13,
+            "name": "quiet",
+            "path": "/home/ada/Sounds/Memes/quiet.wav",
+            "hotkeys": [],
+            "hotkeySequence": "",
+            "isFavorite": false,
+            "localVolume": 20,
+            "remoteVolume": 35,
+            "modifiedDate": 1700000013
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "name": "Gone",
+        "path": "/home/ada/Old",
+        "sortMode": 0,
+        "sounds": []
+      },
+      {
+        "id": 2,
+        "name": "Music",
+        "path": "/home/ada/Music/",
+        "sortMode": 1,
+        "sounds": [
+          {
+            "id": 11,
+            "name": "song",
+            "path": "/home/ada/Music/song.flac",
+            "hotkeys": [69],
+            "hotkeySequence": "F3",
+            "isFavorite": true,
+            "localVolume": null,
+            "remoteVolume": null,
+            "modifiedDate": 1700000011
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Clips",
+        "path": "/home/ada/Clips",
+        "sounds": [
+          {
+            "id": 12,
+            "name": "clap",
+            "path": "/home/ada/Clips/clap.wav",
+            "hotkeys": [133, 65],
+            "hotkeySequence": "Super_L + space",
+            "isFavorite": false,
+            "localVolume": 150,
+            "remoteVolume": null,
+            "modifiedDate": 1700000012
+          }
+        ]
+      }
+    ]
+  },
+  "settings": {
+    "audioBackend": 1,
+    "viewMode": 2,
+    "theme": 1,
+    "language": "de",
+    "pushToTalkKeys": [64],
+    "stopHotkey": [37, 9],
+    "outputs": ["Discord"],
+    "selectedTab": 0,
+    "remoteVolume": 70,
+    "localVolume": 40,
+    "syncVolumes": true,
+    "allowMultipleOutputs": false,
+    "useAsDefaultDevice": true,
+    "muteDuringPlayback": true,
+    "allowOverlapping": false,
+    "minimizeToTray": true,
+    "tabHotkeysOnly": true,
+    "deleteToTrash": true
+  }
+}

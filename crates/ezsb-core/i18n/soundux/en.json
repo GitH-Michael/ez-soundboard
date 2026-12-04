@@ -1,0 +1,219 @@
+{
+  "welcome": {
+    "title": "Welcome to {programName}",
+    "noTabs": "There are currently no tabs. Add one by clicking {addTab} on the right side",
+    "linuxDetected": "We have detected that you are on Linux.",
+    "linuxGuide1": "To play sounds you just have to select the output application in the top right.",
+    "linuxGuide2": "You don't have to change your input or output device anywhere.",
+    "windowsDetected": "We have detected that you are on Windows.",
+    "windowsGuide1": "Make sure to follow the installation steps {seenOnWebsite}",
+    "windowsGuide2": "as seen on our website"
+  },
+  "outputApp": "Output application",
+  "outputDevice": "Output device",
+  "actions": {
+    "refresh": "Refresh",
+    "stop": "Stop",
+    "search": "Search",
+    "addTab": "Add Tab",
+    "reloadSounds": "Reload",
+    "play": "Play",
+    "appPassThrough": "Pass through",
+    "playlistMode": "Playlist mode",
+    "yes": "Yes",
+    "no": "No",
+    "on": "On",
+    "off": "Off",
+    "shuffle": "Shuffle",
+    "confirmation": "Confirmation",
+    "openFolder": "Open folder",
+    "ignore": "Ignore",
+    "dismiss": "Dismiss"
+  },
+  "removeTab": {
+    "question": "Would you like to remove the tab {tabName}?"
+  },
+  "deleteSound": {
+    "delete": "Delete",
+    "question": "Would you like to delete the sound {soundName}?"
+  },
+  "empty": {
+    "nothingToShow": "Nothing to show",
+    "noSounds": "No compatible sounds found in the folder {path}. Supported file formats are mp3, wav, flac",
+    "noFavorites": "You currently have no favorites. Favor some sounds to display them here"
+  },
+  "favorites": {
+    "title": "Favorites",
+    "favorite": "Favorite"
+  },
+  "settings": {
+    "title": "Settings",
+    "tabHotkeysOnly": "Hotkeys only for current tab",
+    "viewMode": {
+      "title": "View mode",
+      "listView": "List view",
+      "gridView": "Grid view",
+      "launchpadMode": "Emulated Launchpad"
+    },
+    "allowOverlapping": "Allow sound overlapping",
+    "deleteToTrash": "Delete to trash",
+    "minimizeToTray": "Minimize to system tray",
+    "useAsDefaultDevice": "Use as default device",
+    "muteDuringPlayback": "Mute microphone during playback",
+    "theme": {
+      "title": "Theme",
+      "system": "System",
+      "dark": "Dark",
+      "light": "Light"
+    },
+    "audioBackend": "Audio backend",
+    "allowMultipleOutputs": "Allow multiple output apps",
+    "stopHotkey": "Stop hotkey",
+    "pushToTalkKeys": "Push-to-talk keys",
+    "language": "Language override"
+  },
+  "tray": {
+    "show": "Show window",
+    "hide": "Hide window",
+    "exit": "Exit"
+  },
+  "customVolume": {
+    "context": "Set custom volume",
+    "setFor": "Set volume for {soundName}"
+  },
+  "noAudioBackend": {
+    "title": "No audio backend found",
+    "notDetected": "We could not detect a supported audio backend for your system.",
+    "choose": "Please choose one below"
+  },
+  "hotkeys": {
+    "title": "Set hotkey",
+    "hotkey": "Hotkey",
+    "setFor": "Set hotkey for {soundName}"
+  },
+  "input": {
+    "ctrl": "CTRL",
+    "shift": "Shift",
+    "enter": "Enter",
+    "leftClick": "Left click",
+    "rightClick": "Right click",
+    "arrowKeys": "Arrow keys",
+    "space": "Space"
+  },
+  "help": {
+    "title": "Help",
+    "search": {
+      "text": "Press {ctrl} + {f} to {search}",
+      "search": "search"
+    },
+    "play": {
+      "text": "{leftClick} to {play}",
+      "play": "play"
+    },
+    "options": {
+      "text": "{rightClick} to {moreOptions}",
+      "moreOptions": "show more options"
+    },
+    "togglePlayback": {
+      "text": "Press {space} to {playPause}",
+      "playPause": "pause/resume the currently playing sounds"
+    },
+    "appPassThrough": {
+      "text": "Press {ctrl} + {g} to {show}",
+      "show": "show app pass through"
+    },
+    "reloadSounds": {
+      "text": "Press {ctrl} + {r} to {reload}",
+      "reload": "reload the current tab"
+    },
+    "supportUs": "Support us",
+    "visitOurWebsite": "Visit our website",
+    "joinOurDiscord": "Join our Discord",
+    "viewSourceCode": "View the source code"
+  },
+  "volume": {
+    "local": "Local volume",
+    "remote": "Remote volume",
+    "sync": "Sync volumes"
+  },
+  "appPassThrough": {
+    "title": "App pass through",
+    "noAppsFound": "No apps found",
+    "noOutputSelected": "You must have selected an output application"
+  },
+  "search": {
+    "typeToSearch": "Type to search",
+    "noResultsFound": "No results found",
+    "changeSelection": "{arrowKeys} to change selection",
+    "jumpToSelected": "{enter} to jump to the currently selected sound",
+    "playSelected": "{shift} + {enter} to play the currently selected sound"
+  },
+  "sort": {
+    "title": "Sort",
+    "modifiedAscending": "Modified ascending",
+    "modifiedDescending": "Modified descending",
+    "alphabeticalAscending": "Alphabetical ascending",
+    "alphabeticalDescending": "Alphabetical descending"
+  },
+  "downloader": {
+    "title": "Downloader",
+    "notAvailable": "{youtube-dl} and/or {ffmpeg} are not installed",
+    "installNow": "Install now",
+    "placeholder": "Enter a link",
+    "progress": "Progress",
+    "converting": "Converting",
+    "eta": "ETA",
+    "cancelDownload": "Cancel Download",
+    "startDownload": "Start download",
+    "success": "Successfully downloaded: {title}",
+    "close": "Close"
+  },
+  "update": {
+    "title": "An update is available!",
+    "yourVersion": "Your version",
+    "latestVersion": "Latest version",
+    "updateNow": "Update now",
+    "ignore": "Ignore"
+  },
+  "systemInfo": {
+    "title": "System information",
+    "description": "Attach this information when creating a bug report",
+    "copyToClipboard": "Copy to clipboard"
+  },
+  "windows": {
+    "detectedMisconfiguration": "Detected a misconfiguration with VB-Cable",
+    "setUpNow": "Set-up now",
+    "badConfiguration": "Bad configuration detected",
+    "virtualAudioCableMisconfiguration": "We have detected that your Virtual Audio Cable is not properly set-up.",
+    "selectMic": "Please select your microphone and proceed",
+    "automaticSetup": "Automatically set-up",
+    "administrativePrivilegesNeeded": "Administrative privileges needed!",
+    "restartAsAdmin": "Restart as admin"
+  },
+  "errors": {
+    "0": "Failed to play",
+    "1": "Failed to seek",
+    "2": "Failed to pause",
+    "3": "Failed to repeat",
+    "4": "Failed to resume",
+    "5": "Failed to move to sink",
+    "6": "Sound not found",
+    "7": "Folder does not exist",
+    "8": "Tab does not exist",
+    "9": "Failed to set hotkey",
+    "10": "Failed to start passthrough",
+    "11": "Failed to move back",
+    "12": "Failed to move back passthrough",
+    "13": "Failed to revert default source",
+    "14": "Failed to set default source",
+    "15": "youtube-dl not found",
+    "16": "Invalid URL",
+    "17": "Failed to parse youtube-dl JSON",
+    "18": "Unknown youtube-dl failure",
+    "19": "Failed to delete the file",
+    "20": "Failed to mute",
+    "21": "Failed to set custom volume",
+    "error": "Error",
+    "backendFunctionMissing": "Backend function missing: {functionName}"
+  }
+}

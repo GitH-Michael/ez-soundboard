@@ -1,0 +1,219 @@
+{
+  "welcome": {
+    "title": "Willkommen zu {programName}",
+    "noTabs": "Zurzeit sind keine Tabs vorhanden. Fügen Sie einen hinzu, indem Sie {addTab} auf der rechten Seite klicken",
+    "linuxDetected": "Wir haben festgestellt, dass Sie Linux benutzen.",
+    "linuxGuide1": "Um Sounds abzuspielen, müssen Sie nur die Ausgabe-Anwendung oben rechts auswählen.",
+    "linuxGuide2": "Sie müssen Ihr Ein- oder Ausgabegerät nirgends ändern.",
+    "windowsDetected": "Wir haben festgestellt, dass Sie Windows benutzen.",
+    "windowsGuide1": "Beachten Sie unbedingt die Installationsschritte, {seenOnWebsite}",
+    "windowsGuide2": "die auf unserer Website angegeben sind"
+  },
+  "outputApp": "Ausgabe-Anwendung",
+  "outputDevice": "Ausgabe-Gerät",
+  "actions": {
+    "refresh": "Aktualisieren",
+    "stop": "Stopp",
+    "search": "Suche",
+    "addTab": "Tab hinzufügen",
+    "reloadSounds": "Neu laden",
+    "play": "Abspielen",
+    "appPassThrough": "Durchreichen",
+    "playlistMode": "Playlist-Modus",
+    "yes": "Ja",
+    "no": "Nein",
+    "on": "An",
+    "off": "Aus",
+    "shuffle": "Zufall",
+    "confirmation": "Bestätigung",
+    "openFolder": "Ordner öffnen",
+    "ignore": "Ignorieren",
+    "dismiss": "Verwerfen"
+  },
+  "removeTab": {
+    "question": "Möchten Sie den Tab {tabName} entfernen?"
+  },
+  "deleteSound": {
+    "delete": "Löschen",
+    "question": "Möchten Sie den Sound {soundName} löschen?"
+  },
+  "empty": {
+    "nothingToShow": "Nichts gefunden",
+    "noSounds": "Keine kompatiblen Sounds im Ordner {path} gefunden. Unterstützte Dateiformate sind mp3, wav, flac",
+    "noFavorites": "Sie haben derzeit keine Favoriten. Favorisieren Sie ein paar Sounds, um sie hier anzuzeigen"
+  },
+  "favorites": {
+    "title": "Favoriten",
+    "favorite": "Favorit"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "tabHotkeysOnly": "Hotkeys nur für aktuellen Tab",
+    "viewMode": {
+      "title": "Anzeige-Modus",
+      "listView": "Listenansicht",
+      "gridView": "Rasteransicht",
+      "launchpadMode": "Emuliertes Launchpad"
+    },
+    "allowOverlapping": "Tonüberlappung zulassen",
+    "deleteToTrash": "In den Papierkorb löschen",
+    "minimizeToTray": "In den Systemtray minimieren",
+    "useAsDefaultDevice": "Als Standardgerät verwenden",
+    "muteDuringPlayback": "Mikrofon stumm schalten während dem Abspielen",
+    "theme": {
+      "title": "Design",
+      "system": "System",
+      "dark": "Dunkel",
+      "light": "Hell"
+    },
+    "audioBackend": "Audio-Backend",
+    "allowMultipleOutputs": "Erlaube mehrere Ausgabe-Anwendungen",
+    "stopHotkey": "Stopp-Hotkey",
+    "pushToTalkKeys": "Push-to-talk Tasten",
+    "language": "Sprache überschreiben"
+  },
+  "tray": {
+    "show": "Fenster anzeigen",
+    "hide": "Fenster verstecken",
+    "exit": "Beenden"
+  },
+  "customVolume": {
+    "context": "Benutzerdefinierte Lautstärke setzen",
+    "setFor": "Setze Lautstärke für {soundName}"
+  },
+  "noAudioBackend": {
+    "title": "Kein Audio-Backend gefunden",
+    "notDetected": "Wir konnten kein unterstütztes Audio-Backend für Ihr System finden.",
+    "choose": "Bitte wählen Sie unten eines aus"
+  },
+  "hotkeys": {
+    "title": "Hotkey setzen",
+    "hotkey": "Hotkey",
+    "setFor": "Setze Hotkey für {soundName}"
+  },
+  "input": {
+    "ctrl": "STRG",
+    "shift": "Umschalt",
+    "enter": "Enter",
+    "leftClick": "Linksklick",
+    "rightClick": "Rechtsklick",
+    "arrowKeys": "Pfeiltasten",
+    "space": "Leertaste"
+  },
+  "help": {
+    "title": "Hilfe",
+    "search": {
+      "text": "Drücke {ctrl} + {f} um zu {search}",
+      "search": "suchen"
+    },
+    "play": {
+      "text": "{leftClick} um {play}",
+      "play": "abzuspielen"
+    },
+    "options": {
+      "text": "{rightClick} um {moreOptions}",
+      "moreOptions": "mehr Optionen anzuzeigen"
+    },
+    "togglePlayback": {
+      "text": "Drücke {space} um {playPause}",
+      "playPause": "die aktuell spielenden Töne zu pausieren/fortzusetzen"
+    },
+    "appPassThrough": {
+      "text": "Drücke {ctrl} + {g} um {show}",
+      "show": "App durchreichen anzuzeigen"
+    },
+    "reloadSounds": {
+      "text": "Drücke {ctrl} + {r} um {reload}",
+      "reload": "den aktuellen Tab neu zu laden"
+    },
+    "supportUs": "Unterstütze uns",
+    "visitOurWebsite": "Besuche unsere Webseite",
+    "joinOurDiscord": "Betrete unseren Discord",
+    "viewSourceCode": "Schaue den Quellcode an"
+  },
+  "volume": {
+    "local": "Lokale Lautstärke",
+    "remote": "Ausgabe Lautstärke",
+    "sync": "Lautstärken synchronisieren"
+  },
+  "appPassThrough": {
+    "title": "Anwendung durchreichen",
+    "noAppsFound": "Keine Anwendungen gefunden",
+    "noOutputSelected": "Sie müssen eine Ausgabeanwendung gewählt haben"
+  },
+  "search": {
+    "typeToSearch": "Tippe zum Suchen",
+    "noResultsFound": "Keine Ergebnisse gefunden",
+    "changeSelection": "{arrowKeys}, um Auswahl zu ändern",
+    "jumpToSelected": "{enter}, um zum ausgewählten Ton zu springen",
+    "playSelected": "{shift} + {enter}, um den ausgewählten Ton abzuspielen"
+  },
+  "sort": {
+    "title": "Sortieren",
+    "modifiedAscending": "Geändert aufsteigend",
+    "modifiedDescending": "Geändert absteigend",
+    "alphabeticalAscending": "Alphabetisch aufsteigend",
+    "alphabeticalDescending": "Alphabetisch absteigend"
+  },
+  "downloader": {
+    "title": "Downloader",
+    "notAvailable": "{youtube-dl} und/oder {ffmpeg} sind nicht installiert",
+    "installNow": "Jetzt installieren",
+    "placeholder": "Geben Sie einen Link ein",
+    "progress": "Fortschritt",
+    "converting": "Konvertiere",
+    "eta": "ETA",
+    "cancelDownload": "Download abbrechen",
+    "startDownload": "Download starten",
+    "success": "Erfolgreich heruntergeladen: {title}",
+    "close": "Schließen"
+  },
+  "update": {
+    "title": "Eine Aktualisierung ist verfügbar!",
+    "yourVersion": "Ihre Version",
+    "latestVersion": "Neueste Version",
+    "updateNow": "Jetzt aktualisieren",
+    "ignore": "Ignorieren"
+  },
+  "systemInfo": {
+    "title": "System-Informationen",
+    "description": "Hängen Sie diese Informationen an, wenn Sie einen Fehler melden",
+    "copyToClipboard": "In die Zwischenablage kopieren"
+  },
+  "windows": {
+    "detectedMisconfiguration": "Eine Fehlkonfiguration bei VB-Cable wurde erkannt",
+    "setUpNow": "Jetzt einrichten",
+    "badConfiguration": "Falsche Konfiguration erkannt",
+    "virtualAudioCableMisconfiguration": "Wir haben festgestellt, dass Ihr Virtual Audio Cable nicht richtig eingerichtet ist.",
+    "selectMic": "Bitte wählen Sie Ihr Mikrofon und fahren Sie fort",
+    "automaticSetup": "Automatisch einrichten",
+    "administrativePrivilegesNeeded": "Administrative Rechte benötigt!",
+    "restartAsAdmin": "Neustart als Admin"
+  },
+  "errors": {
+    "0": "Wiedergabe fehlgeschlagen",
+    "1": "Spulen fehlgeschlagen",
+    "2": "Pausieren fehlgeschlagen",
+    "3": "Repeat fehlgeschlagen",
+    "4": "Fortsetzen fehlgeschlagen",
+    "5": "Verschieben auf den Sink fehlgeschlagen",
+    "6": "Sound nicht gefunden",
+    "7": "Ordner existiert nicht",
+    "8": "Tab existiert nicht",
+    "9": "Hotkey konnte nicht gesetzt werden",
+    "10": "Starten des durchreichen fehlgeschlagen",
+    "11": "Zurückstellen fehlgeschlagen",
+    "12": "Zurückstellen des durchreichen fehlgeschlagen",
+    "13": "Standardgerät zurücksetzen fehlgeschlagen",
+    "14": "Standardgerät setzen fehlgeschlagen",
+    "15": "youtube-dl nicht gefunden",
+    "16": "Ungültige URL",
+    "17": "Konnte youtube-dl JSON nicht verarbeiten",
+    "18": "Unbekanntes youtube-dl Versagen",
+    "19": "Konnte Datei nicht löschen",
+    "20": "Konnte nicht stumm schalten",
+    "21": "Konnte benutzerdefinierte Lautstärke nicht setzen",
+    "error": "Fehler",
+    "backendFunctionMissing": "Backend-Funktion fehlt: {functionName}"
+  }
+}

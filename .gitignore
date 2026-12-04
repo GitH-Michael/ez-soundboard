@@ -1,0 +1,40 @@
+# Secrets stay on the build machine (they are in its backup)
+.env
+.env.*
+!.env.example
+
+# Rebuilt, not versioned
+node_modules/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.cache/
+.wrangler/
+
+# Workflow files kept on the build machine only (owner, 2026-10-21; in its backup)
+.workflow/compactions/
+.workflow/cleanup.md
+.workflow/cleanup-report.json
+.workflow/cleanup-log.md
+
+# Helpers' own checkouts (Claude Code creates them; wf cleanup removes merged ones)
+.claude/worktrees/
+
+# Screenshots: published on a private link from the ticket, kept on the build machine only
+.workflow/shots/
+
+# impeccable's scratch (its surface briefs and config stay versioned, like taste-skill's .taste-skill/ direction)
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/config.local.json
+.taste-skill/inspect-*/
+
+# Rust build output (the dev container puts it outside the repo)
+/target/
+
+# Default public checkout (scripts/public-export.sh)
+/public/
+
+# Release build output (scripts/ci-windows.sh)
+/dist/

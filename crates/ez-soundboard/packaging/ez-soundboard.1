@@ -1,0 +1,69 @@
+.TH EZ-SOUNDBOARD 1 "2026-11-20" "ez-soundboard" "User Commands"
+.SH NAME
+ez-soundboard \- a light soundboard that plays sounds to you and into your mic
+.SH SYNOPSIS
+.B ez-soundboard
+.RB [ \-\-folder
+.IR folder ]
+.RB [ \-\-config
+.IR file ]
+.RB [ \-\-output
+.BR default | null ]
+.RB [ \-\-version " | " \-\-help ]
+.RI [ command ]
+.SH DESCRIPTION
+.B ez-soundboard
+plays sounds at the click of a button or the press of a key, both to you and, through a
+virtual microphone called "ez-soundboard mic", to the people in your call.
+It needs PipeWire.
+.PP
+Started with no command, it opens its window, or brings the running one forward.
+Started with a command, it sends the command to the running ez-soundboard.
+.SH OPTIONS
+.TP
+.BI \-\-folder " folder"
+Also show this folder as a tab, for this run only (not saved).
+.TP
+.BI \-\-config " file"
+Keep the tabs and settings in this file.
+The default is config.toml in ~/.config/ez-soundboard.
+.TP
+.B \-\-output null
+Play to nowhere (for measuring). The default is the system's audio output.
+.TP
+.BR \-V ", " \-\-version
+Print the version.
+.TP
+.BR \-h ", " \-\-help
+Print a short help.
+.SH COMMANDS
+.TP
+.BI play " name|id"
+Play a sound (id: tab:sound, as list prints it).
+.TP
+.BI stop " name|id"
+Stop a sound.
+.TP
+.B stop-all
+Stop everything.
+.TP
+.B list
+Print the tabs and their sounds.
+.TP
+.B status
+Print what is playing.
+.TP
+.B show
+Bring the window forward (also what a plain second start does).
+.TP
+.B quit
+Close the window and end ez-soundboard.
+.TP
+.BR default-mic " on|off"
+Make ez-soundboard mic the system's default microphone while it runs, or not (saved).
+.SH FILES
+.TP
+.I ~/.config/ez-soundboard/config.toml
+The tabs and settings.
+.SH SEE ALSO
+.BR pipewire (1)

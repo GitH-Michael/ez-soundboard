@@ -1,0 +1,5 @@
+{
+  "_version": 1,
+  "controls.output_device": "อุปกรณ์ชั่นปลายทาง",
+  "first_run.welcome": "ยินดีต้อนรับสู่ %{programName}"
+}

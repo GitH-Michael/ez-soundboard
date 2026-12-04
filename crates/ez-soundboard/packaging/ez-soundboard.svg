@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ez-soundboard's icon: a white play sign on a blue disc, the tray's fallback icon drawn
+     as a vector. GPL-3.0-or-later, like the rest of ez-soundboard. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <circle cx="128" cy="128" r="120" fill="#2f6fd6"/>
+  <path d="M100 76 L188 128 L100 180 Z" fill="#ffffff" stroke="#ffffff" stroke-width="12"
+        stroke-linejoin="round"/>
+</svg>

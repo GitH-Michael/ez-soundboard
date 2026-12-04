@@ -1,0 +1,219 @@
+{
+  "welcome": {
+    "title": "{programName}'a Hoş Geldiniz",
+    "noTabs": "Şu anda sekme yok. Sağ taraftaki {addTab} öğesini tıklayarak bir tane ekleyin",
+    "linuxDetected": "Linux'ta olduğunuzu tespit ettik.",
+    "linuxGuide1": "Sesleri çalmak için sağ üstteki çıktı uygulamasını seçmeniz yeterlidir.",
+    "linuxGuide2": "Giriş veya çıkış cihazınızı hiçbir yerde değiştirmeniz gerekmez.",
+    "windowsDetected": "Windows'ta olduğunuzu tespit ettik.",
+    "windowsGuide1": "{seenOnWebsite} kurulum adımlarını uyguladığınızdan emin olun",
+    "windowsGuide2": "web sitemizde görüldüğü gibi"
+  },
+  "outputApp": "Çıkış uygulaması",
+  "outputDevice": "Çıkış aygıtı",
+  "actions": {
+    "refresh": "Yenile",
+    "stop": "Durdur",
+    "search": "Ara",
+    "addTab": "Sekme ekle",
+    "reloadSounds": "Tekrar yükle",
+    "play": "Oynat",
+    "appPassThrough": "Geç",
+    "playlistMode": "Oynatma Lis",
+    "yes": "Evet",
+    "no": "Hayır",
+    "on": "Açık",
+    "off": "Kapalı",
+    "shuffle": "Karıştır",
+    "confirmation": "Onayla",
+    "openFolder": "Klasör aç",
+    "dismiss": "Reddet",
+    "ignore": "Yoksay"
+  },
+  "removeTab": {
+    "question": "{tabName} sekmesini kaldırmak istiyor musunuz?"
+  },
+  "deleteSound": {
+    "delete": "Sil",
+    "question": "{soundName} sesini silmek istiyor musunuz?"
+  },
+  "empty": {
+    "nothingToShow": "Hiçbir şey bulunamadı",
+    "noSounds": "{path} klasöründe uyumlu ses bulunamadı. Desteklenen dosya formatları mp3, wav, flac'tır",
+    "noFavorites": "Şu anda hiç favoriniz yok. Burada görüntülemek için birkaç sesi favorilere ekleyin"
+  },
+  "favorites": {
+    "title": "Favoriler",
+    "favorite": "Favori"
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "tabHotkeysOnly": "Yalnızca geçerli sekme için kısayol tuşları",
+    "viewMode": {
+      "title": "Ekran modu",
+      "listView": "Liste görünümü",
+      "gridView": "Izgara görünümü",
+      "launchpadMode": "Öykünülmüş Başlatma Çubuğu"
+    },
+    "allowOverlapping": "Ses örtüşmesine izin ver",
+    "deleteToTrash": "Çöp kutusuna taşı",
+    "minimizeToTray": "Sistem tepsisine küçültün",
+    "useAsDefaultDevice": "Standart cihaz olarak kullanın",
+    "muteDuringPlayback": "Oynatma sırasında mikrofonun sesini kapatın",
+    "theme": {
+      "title": "Tema",
+      "system": "Sistem",
+      "dark": "Karanlık",
+      "light": "Aydınlık"
+    },
+    "audioBackend": "Ses arka ucu",
+    "stopHotkey": "Durdurma kısayol tuşu",
+    "pushToTalkKeys": "Bas-konuş tuşları",
+    "allowMultipleOutputs": "Birden çok çıkış uygulamasına izin ver",
+    "language": "Dili geçersiz kılma"
+  },
+  "tray": {
+    "show": "Pencereyi göster",
+    "hide": "Pencereyi gizle",
+    "exit": "Çık"
+  },
+  "noAudioBackend": {
+    "title": "Ses arka ucu bulunamadı",
+    "notDetected": "Sisteminiz için desteklenen bir ses arka ucu tespit edemedik.",
+    "choose": "Lütfen aşağıdan birini seçin"
+  },
+  "hotkeys": {
+    "title": "Kısayol tuşu ayarla",
+    "hotkey": "Kısayol tuşu",
+    "setFor": "{soundName} için kısayol tuşu ayarlayın"
+  },
+  "input": {
+    "ctrl": "CTRL",
+    "shift": "Shift",
+    "enter": "Enter",
+    "leftClick": "Sol tık",
+    "rightClick": "Sağ tık",
+    "arrowKeys": "Ok tuşları",
+    "space": "Boşluk"
+  },
+  "help": {
+    "title": "Yardım",
+    "search": {
+      "text": "{search} için {ctrl} + {f} basın",
+      "search": "ara"
+    },
+    "play": {
+      "text": "{play} için {leftClick}",
+      "play": "oynat"
+    },
+    "options": {
+      "text": "{moreOptions} için {rightClick}",
+      "moreOptions": "daha fazla seçenek göster"
+    },
+    "appPassThrough": {
+      "text": "{show} için {ctrl} + {g} basın",
+      "show": "uygulama geçişini göster"
+    },
+    "reloadSounds": {
+      "text": "{reload} için {ctrl} + {r} basın",
+      "reload": "mevcut sekmeyi yeniden yükle"
+    },
+    "supportUs": "Bizi destekleyin",
+    "visitOurWebsite": "İnternet sitemizi ziyaret edin",
+    "joinOurDiscord": "Discord'umuza katılın",
+    "viewSourceCode": "Kaynak koda bakın",
+    "togglePlayback": {
+      "playPause": "çalmakta olan sesleri duraklat/devam ettir",
+      "text": "{playPause} için {space} tuşuna basın"
+    }
+  },
+  "volume": {
+    "local": "Yerel ses",
+    "remote": "Uzak ses",
+    "sync": "Ses düzeylerini eşitle"
+  },
+  "appPassThrough": {
+    "title": "Uygulama geçişi",
+    "noAppsFound": "Uygulama bulunamadı",
+    "noOutputSelected": "Bir çıkış uygulaması seçmiş olmalısınız"
+  },
+  "search": {
+    "typeToSearch": "Aramak için yazın",
+    "noResultsFound": "Sonuç bulunamadı",
+    "changeSelection": "Seçimi değiştirmek için {arrowKeys}",
+    "jumpToSelected": "Seçili sese atlamak için {enter}",
+    "playSelected": "Şu anda seçili sesi çalmak için {shift} + {enter}"
+  },
+  "sort": {
+    "title": "Sırala",
+    "modifiedAscending": "Tarihe göre artan",
+    "modifiedDescending": "Tarihe göre azalan",
+    "alphabeticalAscending": "Alfabetik artan",
+    "alphabeticalDescending": "Alfabetik azalan"
+  },
+  "downloader": {
+    "title": "İndirici",
+    "notAvailable": "{youtube-dl} ve/veya {ffmpeg} kurulu değil",
+    "installNow": "Şimdi kur",
+    "placeholder": "Bir bağlantı girin",
+    "progress": "İlerleme",
+    "converting": "Dönüştürülüyor",
+    "eta": "Kalan süre",
+    "cancelDownload": "İndirmeyi iptal et",
+    "startDownload": "İndirmeyi başlat",
+    "success": "İndirme tamamlandı: {title}",
+    "close": "Kapat"
+  },
+  "update": {
+    "title": "Bir güncelleme var!",
+    "yourVersion": "Kullanılan sürüm",
+    "latestVersion": "En son sürüm",
+    "updateNow": "Şimdi güncelle",
+    "ignore": "Yoksay"
+  },
+  "systemInfo": {
+    "title": "Sistem bilgileri",
+    "description": "Bir hata bildirirken bu bilgileri ekleyin",
+    "copyToClipboard": "Panoya kopyala"
+  },
+  "errors": {
+    "0": "Oynatılamadı",
+    "1": "Aranamadı",
+    "2": "Duraklatılamadı",
+    "3": "Tekrarlanamadı",
+    "4": "Devam edilemedi",
+    "5": "Lavaboya taşınamadı",
+    "6": "Ses bulunamadı",
+    "7": "Klasör mevcut değil",
+    "8": "Sekme mevcut değil",
+    "9": "Kısayol tuşu ayarlanamadı",
+    "10": "Doğrudan geçiş başlatılamadı",
+    "11": "Geri taşınamadı",
+    "12": "Geçişe geri taşınamadı",
+    "13": "Varsayılan kaynak geri döndürülemedi",
+    "14": "Varsayılan kaynak ayarlanamadı",
+    "15": "youtube-dl bulunamadı",
+    "16": "Geçersiz URL",
+    "17": "Youtube-dl JSON dosyası işlenirken hata oluştu",
+    "18": "Bilinmeyen youtube-dl hatası",
+    "19": "Dosya silinemedi",
+    "error": "Hata",
+    "backendFunctionMissing": "Arka uç işlevi eksik: {functionName}",
+    "21": "Özel ses düzeyi ayarlanamadı",
+    "20": "Sessize alınamadı"
+  },
+  "windows": {
+    "restartAsAdmin": "Yönetici olarak yeniden başlat",
+    "administrativePrivilegesNeeded": "Yönetici ayrıcalıkları gerekli!",
+    "automaticSetup": "Otomatik kurulum",
+    "selectMic": "Lütfen mikrofonunuzu seçin ve devam edin",
+    "virtualAudioCableMisconfiguration": "Sanal Ses Kablonuzun doğru şekilde kurulmadığını tespit ettik.",
+    "badConfiguration": "Kötü yapılandırma algılandı",
+    "setUpNow": "Şimdi kur",
+    "detectedMisconfiguration": "VB-Cable ile bir yanlış yapılandırma tespit edildi"
+  },
+  "customVolume": {
+    "setFor": "{soundName} için ses seviyesini ayarla",
+    "context": "Özel ses seviyesini ayarla"
+  }
+}

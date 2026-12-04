@@ -1,0 +1,114 @@
+{
+  "data": {
+    "height": 700,
+    "width": 1000,
+    "soundIdCounter": 7,
+    "tabs": [
+      {
+        "id": 0,
+        "name": "Sounds",
+        "path": "C:\\Users\\ada\\Sounds",
+        "sortMode": 3,
+        "sounds": [
+          {
+            "id": 1,
+            "name": "horn",
+            "path": "C:\\Users\\ada\\Sounds\\horn.wav",
+            "hotkeys": [162, 65],
+            "hotkeySequence": "Strg + A",
+            "isFavorite": true,
+            "localVolume": 30,
+            "remoteVolume": 40,
+            "modifiedDate": 1700000001
+          },
+          {
+            "id": 2,
+            "name": "beep",
+            "path": "c:\\users\\ada\\sounds\\beep.mp3",
+            "hotkeys": [112],
+            "hotkeySequence": "F1",
+            "isFavorite": false,
+            "localVolume": null,
+            "remoteVolume": null,
+            "modifiedDate": 1700000002
+          },
+          {
+            "id": 3,
+            "name": "one",
+            "path": "C:\\Users\\ada\\Sounds\\one.ogg",
+            "hotkeys": [18, 49],
+            "hotkeySequence": "Alt + 1",
+            "isFavorite": false,
+            "localVolume": null,
+            "remoteVolume": null,
+            "modifiedDate": 1700000003
+          },
+          {
+            "id": 4,
+            "name": "pad",
+            "path": "C:\\Users\\ada\\Sounds\\pad.wav",
+            "hotkeys": [96],
+            "hotkeySequence": "Num 0",
+            "isFavorite": false,
+            "localVolume": null,
+            "remoteVolume": null,
+            "modifiedDate": 1700000004
+          },
+          {
+            "id": 5,
+            "name": "click",
+            "path": "C:\\Users\\ada\\Sounds\\click.wav",
+            "hotkeys": [2],
+            "hotkeySequence": "KEY_2",
+            "isFavorite": false,
+            "localVolume": null,
+            "remoteVolume": null,
+            "modifiedDate": 1700000005
+          },
+          {
+            "id": 6,
+            "name": "dash",
+            "path": "C:\\Users\\ada\\Sounds\\dash.wav",
+            "hotkeys": [17, 16, 189],
+            "hotkeySequence": "Strg + Umschalt + -",
+            "isFavorite": false,
+            "localVolume": null,
+            "remoteVolume": null,
+            "modifiedDate": 1700000006
+          },
+          {
+            "id": 7,
+            "name": "far",
+            "path": "D:\\Other\\far.wav",
+            "hotkeys": [],
+            "hotkeySequence": "",
+            "isFavorite": true,
+            "localVolume": null,
+            "remoteVolume": null,
+            "modifiedDate": 1700000007
+          }
+        ]
+      }
+    ]
+  },
+  "settings": {
+    "audioBackend": 0,
+    "viewMode": 1,
+    "theme": 2,
+    "language": "pt-BR",
+    "pushToTalkKeys": [],
+    "stopHotkey": [162, 123],
+    "outputs": [],
+    "selectedTab": 0,
+    "remoteVolume": 100,
+    "localVolume": 50,
+    "syncVolumes": false,
+    "allowMultipleOutputs": false,
+    "useAsDefaultDevice": false,
+    "muteDuringPlayback": false,
+    "allowOverlapping": true,
+    "minimizeToTray": false,
+    "tabHotkeysOnly": false,
+    "deleteToTrash": true
+  }
+}

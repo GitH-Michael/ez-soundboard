@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.ez_soundboard.EzSoundboard</id>
+  <name>ez-soundboard</name>
+  <summary>Play sounds to you and into your mic</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <developer id="io.github.ez_soundboard">
+    <name>ez-soundboard developers</name>
+  </developer>
+  <description>
+    <p>
+      Click a button or press a key, and a sound plays to you and, through a virtual
+      microphone called "ez-soundboard mic", to the people in your call. It continues
+      Soundux as a light Rust program with no web view. Needs PipeWire.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.ez_soundboard.EzSoundboard.desktop</launchable>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.2" date="2026-12-01">
+      <description>
+        <p>Windows: mic switching, cable tidy-up, self-install, start with Windows and a late-listed cable.</p>
+      </description>
+    </release>
+    <release version="0.1.1" date="2026-11-28"/>
+    <release version="0.1.0" date="2026-11-21"/>
+  </releases>
+</component>

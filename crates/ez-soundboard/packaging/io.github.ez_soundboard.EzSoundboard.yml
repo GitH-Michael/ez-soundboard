@@ -1,0 +1,58 @@
+# Flatpak manifest for a local build from this repo: scripts/build-flatpak.sh (AGENTS.md
+# "Run and test"). Not the Flathub one: cargo fetches the crates with network access here,
+# where Flathub wants them listed as sources (flatpak-cargo-generator).
+id: io.github.ez_soundboard.EzSoundboard
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+  # libclang for bindgen (the PipeWire bindings).
+  - org.freedesktop.Sdk.Extension.llvm20
+command: ez-soundboard
+finish-args:
+  # The window: Wayland, X11 where there is no Wayland (X11 also needs ipc).
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  # OpenGL drawing (eframe's glow renderer).
+  - --device=dri
+  # The virtual mic: a PipeWire node made through PipeWire's own socket.
+  - --filesystem=xdg-run/pipewire-0
+  # Playing to you: cpal goes through ALSA, which the runtime routes to the sound server.
+  - --socket=pulseaudio
+  # The tray icon (StatusNotifierItem, registered without a well-known name in a Flatpak).
+  - --talk-name=org.kde.StatusNotifierWatcher
+  # The Soundux import, read only: Soundux's config in ~/.config/Soundux and the sound
+  # folders its tabs name, which may be anywhere in the home folder. `home` leaves out
+  # ~/.var/app, so Soundux's own Flatpak config is named on its own.
+  - --filesystem=home:ro
+  - --filesystem=~/.var/app/io.github.Soundux/config/Soundux:ro
+  # Nothing else: hotkeys on Wayland and the folder dialog go through the desktop portals,
+  # which every Flatpak may use; folders outside home come in through the document portal.
+modules:
+  - name: ez-soundboard
+    buildsystem: simple
+    build-options:
+      append-path: /usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/llvm20/bin
+      prepend-ld-library-path: /usr/lib/sdk/llvm20/lib
+      env:
+        CARGO_HOME: /run/build/ez-soundboard/cargo-home
+        LIBCLANG_PATH: /usr/lib/sdk/llvm20/lib
+      build-args:
+        - --share=network
+    build-commands:
+      # flatpak-builder's job count (its --jobs, from CARGO_BUILD_JOBS in build-flatpak.sh).
+      - cargo build --release --locked -p ez-soundboard -j "$FLATPAK_BUILDER_N_JOBS"
+      - install -Dm755 target/release/ez-soundboard -t /app/bin/
+      - install -Dm644 crates/ez-soundboard/packaging/ez-soundboard.desktop /app/share/applications/io.github.ez_soundboard.EzSoundboard.desktop
+      - desktop-file-edit --set-icon=io.github.ez_soundboard.EzSoundboard /app/share/applications/io.github.ez_soundboard.EzSoundboard.desktop
+      - install -Dm644 crates/ez-soundboard/packaging/ez-soundboard.svg /app/share/icons/hicolor/scalable/apps/io.github.ez_soundboard.EzSoundboard.svg
+      - install -Dm644 crates/ez-soundboard/packaging/io.github.ez_soundboard.EzSoundboard.metainfo.xml -t /app/share/metainfo/
+    sources:
+      - type: dir
+        path: ../../..
+        skip:
+          - .workflow
+          - .claude
+          - .env.local

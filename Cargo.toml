@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = ["crates/ezsb-core", "crates/ezsb-audio", "crates/ezsb-hotkeys", "crates/ez-soundboard"]
+
+[workspace.package]
+version = "0.1.2"
+edition = "2021"
+license = "GPL-3.0-or-later"
+rust-version = "1.92"
+
+# Small debug builds (each checkout has its own target folder on a shared disk): line tables
+# only for our crates, so panics and backtraces still name file:line; no debug info for
+# dependencies. `cargo test` uses the dev profile too.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true

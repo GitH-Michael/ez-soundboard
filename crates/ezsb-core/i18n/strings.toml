@@ -1,0 +1,608 @@
+# Every string the window shows, by key: `en` is ez-soundboard's own English (the source),
+# `soundux` the key of a Soundux string that means the same thing, whose translations
+# (i18n/soundux/*.json) fill the other languages. A string without `soundux` reads in
+# English in every language. Placeholders are written `{name}`.
+#
+# After a change here run `cargo run -p ezsb-core --example import_soundux_locales`: it
+# writes locales/*.json, which the app loads (a test fails while they are out of date).
+
+[common.dismiss]
+en = "Dismiss"
+soundux = "actions.dismiss"
+
+[common.refresh]
+en = "Refresh"
+soundux = "actions.refresh"
+
+[common.stop]
+en = "Stop"
+soundux = "actions.stop"
+
+[board.no_tabs]
+en = "No sounds yet. Add a folder of sounds as a tab with \"{add}\"."
+
+[board.stop_all]
+en = "Stop all"
+
+[board.audio_output]
+en = "Audio output: {error}"
+
+[board.refresh_hover]
+en = "Read the folder again"
+
+[board.sort]
+en = "Sort"
+soundux = "sort.title"
+
+[board.empty_folder]
+en = "No sounds yet in {path}."
+
+[board.cant_play]
+en = "{name} (can't play)"
+
+[search.hint]
+en = "Search all tabs"
+
+[search.hover]
+en = "Find a sound by name in every tab (Ctrl+F). Esc clears."
+
+[search.clear]
+en = "Clear"
+
+[search.no_match]
+en = "No sound matches \"{query}\"."
+
+[search.match_one]
+en = "1 match"
+
+[search.matches]
+en = "{count} matches"
+
+[favourites.tab]
+en = "{star} Favourites"
+
+[favourites.hover]
+en = "Starred sounds from every tab"
+
+[favourites.none]
+en = "No favourites yet. Right-click a sound and choose \"{add}\"."
+
+[favourites.add]
+en = "Add to favourites"
+
+[favourites.remove]
+en = "Remove from favourites"
+
+[favourites.count_one]
+en = "1 favourite"
+
+[favourites.count]
+en = "{count} favourites"
+
+[sort.name_asc]
+en = "Name, A to Z"
+soundux = "sort.alphabeticalAscending"
+
+[sort.name_desc]
+en = "Name, Z to A"
+soundux = "sort.alphabeticalDescending"
+
+[sort.date_asc]
+en = "Date, oldest first"
+soundux = "sort.modifiedAscending"
+
+[sort.date_desc]
+en = "Date, newest first"
+soundux = "sort.modifiedDescending"
+
+[tabs.add]
+en = "Add folder…"
+soundux = "actions.addTab"
+
+[tabs.add_hover]
+en = "Add a folder of sounds as a tab"
+
+[tabs.cant_read]
+en = "Can't read the folder {path}: {error}"
+
+[tabs.unsaved]
+en = "Opened for this run only: not saved"
+
+[tabs.rename]
+en = "Rename"
+
+[tabs.remove]
+en = "Remove tab"
+
+[tabs.about]
+en = "About"
+
+[tabs.settings]
+en = "Settings"
+soundux = "settings.title"
+
+[controls.you_hear]
+en = "You hear"
+soundux = "volume.local"
+
+[controls.others_hear]
+en = "Others hear"
+soundux = "volume.remote"
+
+[controls.keep_in_sync]
+en = "Keep in sync"
+soundux = "volume.sync"
+
+[controls.keep_in_sync_hover]
+en = "Moving one volume moves the other to the same value"
+
+[controls.output_device]
+en = "Output device"
+soundux = "outputDevice"
+
+[controls.system_default]
+en = "System default"
+
+[controls.no_devices]
+en = "No other devices found"
+
+[controls.overlap]
+en = "Overlap sounds"
+soundux = "settings.allowOverlapping"
+
+[controls.overlap_hover]
+en = "Off: starting a sound stops the one playing"
+
+[about.tagline]
+en = "A light soundboard: plays sounds to you and into your mic."
+
+[about.licence]
+en = "Licence: GPL-3.0-or-later."
+
+[about.thanks]
+en = "ez-soundboard continues Soundux. Thanks to:"
+
+[about.continues]
+en = "the soundboard ez-soundboard continues"
+
+[about.author]
+en = "Soundux author"
+
+[about.translators]
+en = "Weblate translators"
+
+[about.translations]
+en = "Soundux's translations"
+
+[about.not_affiliated]
+en = "ez-soundboard is not affiliated with Soundux."
+
+[settings.language]
+en = "Language"
+
+[settings.system_language]
+en = "System language ({name})"
+
+[settings.no_font]
+en = "No font on this system has {language} letters. Install one to read the window in {language}."
+
+[settings.shaping]
+en = "The window can't join or stack {language} letters yet: some words may look wrong."
+
+[settings.close_to_tray]
+en = "Close to tray"
+soundux = "settings.minimizeToTray"
+
+[settings.close_to_tray_hover]
+en = "Closing the window hides it to the tray icon: sounds, hotkeys and commands keep working. Without a tray, closing quits."
+
+[settings.close_to_tray_next_start]
+en = "A change takes effect at the next start."
+
+[settings.start_with_windows]
+en = "Start with Windows"
+
+[settings.start_with_windows_hover]
+en = "After you sign in to Windows, ez-soundboard starts in the tray."
+
+[tray.show]
+en = "Show"
+soundux = "tray.show"
+
+[tray.quit]
+en = "Quit"
+soundux = "tray.exit"
+
+[mic.live]
+en = "Virtual mic: live"
+
+[mic.not_live]
+en = "Virtual mic: not live"
+
+[mic.real]
+en = "Real mic: {name}"
+
+[mic.no_real]
+en = "Real mic: none"
+
+[settings.theme]
+en = "Theme"
+soundux = "settings.theme.title"
+
+[settings.theme_system]
+en = "System"
+soundux = "settings.theme.system"
+
+[settings.theme_dark]
+en = "Dark"
+soundux = "settings.theme.dark"
+
+[settings.theme_light]
+en = "Light"
+soundux = "settings.theme.light"
+
+[settings.theme_hint]
+en = "System follows your desktop's light or dark setting, and is dark when it has none."
+
+[settings.mute_voice]
+en = "Mute my mic while a sound plays"
+soundux = "settings.muteDuringPlayback"
+
+[settings.mute_voice_hint]
+en = "Your call hears the sound alone; your voice comes back when the last sound ends."
+
+[views.list]
+en = "List"
+soundux = "settings.viewMode.listView"
+
+[views.grid]
+en = "Grid"
+soundux = "settings.viewMode.gridView"
+
+[views.list_hover]
+en = "One sound per row"
+
+[views.grid_hover]
+en = "Big buttons side by side"
+
+[sound.volume]
+en = "Volume"
+
+[sound.volume_hover]
+en = "Applies from the next play, for you and the mic."
+
+[sound.reset_volume]
+en = "Reset volume"
+
+[sound.percent]
+en = "{volume} %"
+
+[hotkeys.section]
+en = "Hotkeys"
+
+[hotkeys.hotkey]
+en = "Hotkey"
+soundux = "hotkeys.hotkey"
+
+[hotkeys.none]
+en = "None"
+
+[hotkeys.set]
+en = "Set hotkey"
+soundux = "hotkeys.title"
+
+[hotkeys.set_for]
+en = "Set hotkey for {soundName}"
+soundux = "hotkeys.setFor"
+
+[hotkeys.clear]
+en = "Clear hotkey"
+
+[hotkeys.stop_all]
+en = "Stop hotkey"
+soundux = "settings.stopHotkey"
+
+[hotkeys.tab_only]
+en = "Hotkeys only for current tab"
+soundux = "settings.tabHotkeysOnly"
+
+[hotkeys.method]
+en = "Hotkeys work through: {method}"
+
+[hotkeys.method_x11]
+en = "X11"
+
+[hotkeys.method_windows]
+en = "Windows"
+
+[hotkeys.method_portal]
+en = "Desktop portal"
+
+[hotkeys.method_cli]
+en = "Command line only"
+
+[hotkeys.x11_hint]
+en = "The keys work while another app has the keyboard."
+
+[hotkeys.cli_hint]
+en = "This session gives apps no global keys. Bind a key in your desktop's shortcut settings to the command: ez-soundboard play \"<sound>\""
+
+[hotkeys.press]
+en = "Press the key combination. Escape cancels."
+
+[hotkeys.in_use]
+en = "{key} is already the hotkey of {owner}. Press another one."
+
+[hotkeys.not_a_key]
+en = "{key} can't be a hotkey. Press another one."
+
+[hotkeys.cant_take]
+en = "The hotkey {key} doesn't work: {reason}."
+
+[hotkeys.unreadable]
+en = "The hotkey \"{key}\" in the config can't be read: {reason}."
+
+[hotkeys.super_unknown]
+en = "Can't tell whether the Super key is held, so the key isn't taken. Press it again."
+
+[hotkeys.portal_hint]
+en = "Your desktop assigns the keys, in its own dialog. A key set here is suggested to it."
+
+[hotkeys.portal_set]
+en = "Set keys in the desktop"
+
+[hotkeys.portal_play]
+en = "Play {sound} ({tab})"
+
+[hotkeys.no_global_keys]
+en = "Global keys don't work here: {reason}."
+
+[hotkeys.commands]
+en = "Bind a key to each command in your desktop's shortcut settings:"
+
+[hotkeys.copy]
+en = "Copy"
+
+[first_run.welcome]
+en = "Welcome to {programName}"
+soundux = "welcome.title"
+
+[first_run.intro]
+en = "Play sounds with a click. You hear them, and so do the people in your call."
+
+[first_run.sounds]
+en = "Your sounds"
+
+[first_run.sounds_hint]
+en = "Choose a folder with your sound files. It becomes a tab on the board, and you can add more folders later."
+
+[first_run.picking]
+en = "Choose a folder in the window that opened."
+
+[first_run.folders]
+en = "Your sound folders: {names}"
+
+[first_run.other_apps]
+en = "Using Discord, a game or a browser that has its own microphone list? The {panel} tab shows where to choose ez-soundboard mic."
+
+[first_run.start]
+en = "Start"
+
+[mic.default_option]
+en = "Use ez-soundboard mic as my default microphone"
+
+[mic.default_hint]
+en = "Most apps listen to your default microphone, so they hear your voice and your sounds with nothing else to set up. Your usual microphone comes back when you close ez-soundboard."
+
+[tabs.mic_setup]
+en = "Mic setup"
+
+[mic_setup.name]
+en = "ez-soundboard mic"
+
+[mic_setup.intro]
+en = "ez-soundboard plays your sounds into a microphone called “ez-soundboard mic”, mixed with your voice. Any app that listens to it hears both."
+
+[mic_setup.is_default]
+en = "ez-soundboard mic is your default microphone now."
+
+[mic_setup.ready]
+en = "ez-soundboard mic is ready. It isn't your default microphone, so choose it in each app as shown below."
+
+[mic_setup.not_running]
+en = "ez-soundboard mic isn't running, so other apps can't hear your sounds. Close ez-soundboard and open it again."
+
+[mic_setup.not_running_cable]
+en = "VB-CABLE is installed but didn't start, so other apps can't hear your sounds. Close ez-soundboard and open it again; if that doesn't help, restart your computer."
+
+[mic_setup.discord]
+en = "Discord"
+
+[mic_setup.discord_1]
+en = "Open User Settings: the gear next to your name, bottom left."
+
+[mic_setup.discord_2]
+en = "Choose Voice & Video."
+
+[mic_setup.discord_3]
+en = "Under Input Device, choose “{mic}”. “Default” works too while ez-soundboard mic is your default microphone."
+
+[mic_setup.apps]
+en = "Games and other apps"
+
+[mic_setup.apps_1]
+en = "Open the app's settings and look for Voice, Audio or Microphone."
+
+[mic_setup.apps_2]
+en = "Where it asks for a microphone or input device, choose “{mic}”."
+
+[mic_setup.apps_3]
+en = "No microphone list at all? Then the app listens to your default microphone: turn on the option above."
+
+[mic_setup.browsers]
+en = "Browsers"
+
+[mic_setup.browsers_1]
+en = "When a website asks to use your microphone, choose “{mic}” in the list it shows."
+
+[mic_setup.browsers_2]
+en = "Already in a call? Open the call's settings and change the microphone there."
+
+[mic_setup.intro_cable]
+en = "ez-soundboard plays your sounds into VB-CABLE, mixed with your voice. Any app that listens to the microphone “{mic}” hears both."
+
+[mic_setup.ready_cable]
+en = "VB-CABLE is ready. Choose “{mic}” as the microphone in each app, as shown below."
+
+[mic_setup.discord_3_cable]
+en = "Under Input Device, choose “{mic}”."
+
+[mic_setup.apps_3_cable]
+en = "No microphone list at all? Then the app listens to your default microphone: in Windows' Sound settings, under Input, choose “{mic}”."
+
+[mic_setup.cable_missing]
+en = "ez-soundboard needs VB-CABLE, a free virtual audio cable, to play your sounds into calls. It isn't installed yet."
+
+[mic_setup.cable_get]
+en = "Get VB-CABLE"
+
+[mic_setup.cable_get_1]
+en = "Download it from the VB-Audio website and unzip it:"
+
+[mic_setup.cable_get_2]
+en = "Right-click VBCABLE_Setup_x64, choose Run as administrator, then Install Driver. Restart your computer."
+
+[mic_setup.cable_get_3]
+en = "Open ez-soundboard again and click “Finish the mic”. Then, in your call app, choose “{mic}” as the microphone."
+
+[mic_setup.cable_setup]
+en = "Set up the mic"
+
+[mic_setup.cable_downloading_percent]
+en = "Downloading VB-CABLE from VB-Audio… {percent}%"
+
+[mic_setup.cable_downloading]
+en = "Downloading VB-CABLE from VB-Audio… {mb} MB"
+
+[mic_setup.cable_setup_offline]
+en = "Could not reach VB-Audio: connect and try again."
+
+[mic_setup.cable_setup_changed]
+en = "The file from VB-Audio changed: update ez-soundboard."
+
+[mic_setup.cable_setup_running]
+en = "Setting up the mic… Answer Windows' questions to go on."
+
+[mic_setup.cable_setup_done]
+en = "Restart Windows to finish setting up the mic."
+
+[mic_setup.cable_setup_then]
+en = "Then open ez-soundboard again. In your call app, choose “{mic}” as the microphone."
+
+[mic_setup.cable_setup_refused]
+en = "Windows' permission question was answered No, so nothing was set up. Click the button to try again."
+
+[mic_setup.cable_setup_failed]
+en = "The setup didn't finish ({reason}). Click the button to try again."
+
+[mic_setup.cable_untidy]
+en = "VB-CABLE is installed. One more step names it “{mic}” in your call apps and hides its extra 16-channel device."
+
+[mic_setup.cable_tidy]
+en = "Finish the mic"
+
+[mic_setup.cable_tidy_running]
+en = "Finishing the mic… Answer Windows' question to go on."
+
+[mic_setup.cable_tidy_done]
+en = "Done: in your call app, choose “{mic}” as the microphone."
+
+[mic_setup.cable_tidy_refused]
+en = "Windows' permission question was answered No, so nothing changed. Click the button to try again."
+
+[mic_setup.cable_tidy_failed]
+en = "The mic wasn't finished ({reason}). Click the button to try again."
+
+[mic_setup.cable_credit]
+en = "VB-CABLE by VB-Audio (vb-cable.com), donationware: free to use, donations welcome."
+
+[settings.microphone]
+en = "Microphone"
+
+[settings.welcome_again]
+en = "Show the welcome screen again"
+
+[import.title]
+en = "Soundux"
+
+[import.button]
+en = "Import from Soundux"
+
+[import.found]
+en = "Adds the tabs, stars, volumes and hotkeys from {path}, and takes its settings. Soundux's file stays as it is."
+
+[import.not_found]
+en = "No Soundux settings found."
+
+[import.done]
+en = "Imported. New tabs: {tabs}."
+
+[import.nothing_new]
+en = "Imported. No new tabs."
+
+[import.cant_read]
+en = "Couldn't import: {error}"
+
+[import.left_out]
+en = "Not imported:"
+
+[import.tab_there]
+en = "Tab “{tab}”: its folder is a tab already."
+
+[import.folder_missing]
+en = "Tab “{tab}”: its folder {path} isn't there."
+
+[import.sound_outside]
+en = "“{sound}” in “{tab}”: the file isn't in the tab's folder."
+
+[import.hotkey]
+en = "Hotkey {keys} of “{sound}” in “{tab}”: {why}."
+
+[import.why_unknown]
+en = "ez-soundboard doesn't know that key"
+
+[import.why_mouse]
+en = "mouse buttons can't be hotkeys"
+
+[import.why_chord]
+en = "more than one key besides Ctrl, Alt, Shift and Super"
+
+[import.why_modifiers]
+en = "only Ctrl, Alt, Shift or Super, with no other key"
+
+[import.volume_capped]
+en = "“{sound}” in “{tab}”: Soundux played it at {volume}%, louder than your app-wide volume ({app}%). Here a sound plays at most at the app-wide volume, so it does now."
+
+[import.mic_volume]
+en = "“{sound}” in “{tab}”: Soundux played it into your call at {volume}%, here it goes at {now}%. ez-soundboard has one volume per sound and set it by what you hear."
+
+[import.stop_key]
+en = "Stop hotkey {keys}: {why}."
+
+[import.stop_key_kept]
+en = "Stop hotkey {keys}: you have one already, so yours stays."
+
+[import.language]
+en = "Language “{language}”: ez-soundboard doesn't have it."
+
+[import.launchpad]
+en = "The launchpad view: your sounds show as a grid."
+
+[import.push_to_talk]
+en = "Push-to-talk keys {keys}: ez-soundboard has no push-to-talk."
+
+[import.tray]
+en = "Minimize to tray: ez-soundboard has no tray icon."
+
+[import.app_outputs]
+en = "Playing into chosen apps: ez-soundboard plays into its own mic, which you choose in the app."

@@ -1,0 +1,12 @@
+{
+  "_version": 1,
+  "common.stop": "停止",
+  "first_run.welcome": "歡迎來到 %{programName}",
+  "settings.theme_dark": "深色",
+  "settings.theme_light": "淺色",
+  "settings.theme_system": "系統",
+  "tabs.add": "新增資料夾",
+  "tabs.settings": "設定",
+  "tray.quit": "離開",
+  "views.list": "列表顯示"
+}

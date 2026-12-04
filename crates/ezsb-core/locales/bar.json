@@ -1,0 +1,23 @@
+{
+  "_version": 1,
+  "common.dismiss": "Voweafa",
+  "common.refresh": "Nei lona",
+  "common.stop": "Afhean",
+  "controls.output_device": "Ausgab Gerät",
+  "controls.overlap": "Tonüberlappung zualossn",
+  "first_run.welcome": "Griasde du bisd iaz bei %{programName}",
+  "hotkeys.stop_all": "Hoid-Hotkey",
+  "hotkeys.tab_only": "Hotkeys nua fian aktuelln Tab",
+  "settings.close_to_tray": "In Systemtray foschoim",
+  "settings.mute_voice": "Mikrofon währendn Obschbain stumm schaidn",
+  "settings.theme": "Theme",
+  "settings.theme_dark": "Dunkl",
+  "settings.theme_light": "Hell",
+  "settings.theme_system": "System",
+  "tabs.add": "Neia Tab",
+  "tabs.settings": "Einstellungan",
+  "tray.quit": "Ausse",
+  "tray.show": "Fensta azoing",
+  "views.grid": "Rasda Ansichd",
+  "views.list": "Lisdnansicht"
+}

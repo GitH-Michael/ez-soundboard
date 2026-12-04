@@ -1,0 +1,41 @@
+# What tests/fixtures/soundux-windows.json gives when imported into a new config.
+version = 1
+
+[[tabs]]
+name = "Sounds"
+path = 'C:\Users\ada\Sounds'
+sort = "name-desc"
+
+# 30 % is 60 % of the app-wide 50 %; for the call that gives 60 % of 100 %, not Soundux's 40 %: listed.
+[[tabs.sounds]]
+file = "horn.wav"
+favourite = true
+volume = 60
+hotkey = "Ctrl+A"
+
+# Windows paths compare without regard to case.
+[[tabs.sounds]]
+file = "beep.mp3"
+hotkey = "F1"
+
+[[tabs.sounds]]
+file = "one.ogg"
+hotkey = "Alt+1"
+
+[[tabs.sounds]]
+file = "dash.wav"
+hotkey = "Ctrl+Shift+Minus"
+
+[settings]
+local_volume = 50
+mic_volume = 100
+sync_volumes = false
+overlap = true
+language = "pt-BR"
+view = "grid"
+theme = "light"
+stop_all_key = "Ctrl+F12"
+hotkeys_tab_only = false
+mute_voice = false
+default_mic = false
+first_run_done = false

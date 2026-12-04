@@ -1,0 +1,75 @@
+# What tests/fixtures/soundux-linux.json gives when imported into a config that already
+# has the tab "My music" on /home/ada/Music and /home/ada/Old doesn't exist.
+version = 1
+
+[[tabs]]
+name = "My music"
+path = "/home/ada/Music"
+sort = "name-asc"
+
+[[tabs]]
+name = "Memes"
+path = "/home/ada/Sounds/Memes"
+sort = "name-asc"
+
+# A sound's own volume in Soundux replaces the app-wide one (40 %); here it is a share of it.
+# 80 % would be 200 % of 40 %: held to 100 and listed.
+[[tabs.sounds]]
+file = "airhorn.mp3"
+favourite = true
+volume = 100
+hotkey = "Ctrl+Shift+A"
+
+[[tabs.sounds]]
+file = "bruh.ogg"
+hotkey = "F1"
+
+# Keycode 52 is Z on a US keyboard; Soundux named it "y" (a German layout): the name wins.
+[[tabs.sounds]]
+file = "drum.wav"
+hotkey = "Alt+Y"
+
+# Its key (keypad 1) isn't one ez-soundboard can use; the star comes over.
+[[tabs.sounds]]
+file = "numpad.wav"
+favourite = true
+
+# 30 % of Soundux is 75 % of the app-wide 40 %.
+[[tabs.sounds]]
+file = "loud.mp3"
+volume = 75
+
+# No hotkeySequence: keycodes 105 (right Control) and 24 (Q) through the table.
+[[tabs.sounds]]
+file = "unnamed.wav"
+hotkey = "Ctrl+Q"
+
+# 20 % is 50 % of the app-wide 40 %; for the call 50 % of 70 % is its own 35 %: nothing listed.
+[[tabs.sounds]]
+file = "quiet.wav"
+volume = 50
+
+[[tabs]]
+name = "Clips"
+path = "/home/ada/Clips"
+sort = "date-desc"
+
+# 150 is held to 100, then to 100 % of the app-wide volume: listed.
+[[tabs.sounds]]
+file = "clap.wav"
+volume = 100
+hotkey = "Super+Space"
+
+[settings]
+local_volume = 40
+mic_volume = 70
+sync_volumes = true
+overlap = false
+language = "de"
+view = "grid"
+theme = "dark"
+stop_all_key = "Ctrl+Escape"
+hotkeys_tab_only = true
+mute_voice = true
+default_mic = true
+first_run_done = false

@@ -1,0 +1,13 @@
+{
+  "_version": 1,
+  "board.sort": "Ordigi",
+  "first_run.welcome": "Bonvenon al %{programeName}",
+  "settings.theme": "Etoso",
+  "settings.theme_dark": "Malhela",
+  "settings.theme_light": "Hela",
+  "settings.theme_system": "Sistema",
+  "tabs.add": "Enmeti langeton",
+  "tabs.settings": "Agordoj",
+  "views.grid": "Krada vido",
+  "views.list": "Lista vido"
+}

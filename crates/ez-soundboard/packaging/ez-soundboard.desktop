@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=ez-soundboard
+GenericName=Soundboard
+Comment=Play sounds to you and into your mic
+Exec=ez-soundboard
+Icon=ez-soundboard
+Terminal=false
+Categories=AudioVideo;Audio;
+Keywords=soundboard;sound;mic;microphone;
+StartupWMClass=ez-soundboard
+SingleMainWindow=true
