@@ -1,9 +1,6 @@
-//! Unpacks the flat VB-CABLE zip, with no zip crate.
-
 use std::io::Read;
 use std::path::Path;
 
-/// Unpacks a flat zip (stored or deflated files, no folders) into `dir`.
 pub fn unzip_to(zip: &[u8], dir: &Path) -> Result<(), String> {
     const END: &[u8] = b"PK\x05\x06";
     let end = zip
@@ -72,7 +69,6 @@ mod tests {
     use super::*;
     use std::io::Write;
 
-    /// A zip as `zip` writes it: one stored file, one deflated.
     fn zip_of(files: &[(&str, &[u8], bool)]) -> Vec<u8> {
         let (mut out, mut index) = (Vec::new(), Vec::new());
         for &(name, data, deflate) in files {

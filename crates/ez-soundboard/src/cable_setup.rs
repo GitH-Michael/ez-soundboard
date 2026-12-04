@@ -1,18 +1,7 @@
-//! "Set up the mic" (Windows): a click downloads VB-CABLE's driver pack (VB-Audio's free
-//! VBCABLE_Driver_Pack zip) from VB-Audio, checks its pinned SHA256 (`download`, #75), and
-//! only then unpacks it to a temp folder and starts the app's own admin step
-//! (`cable_admin`) behind one admin prompt: `VBCABLE_Setup_x64.exe -i -h`, then the tidy
-//! (#63); Windows needs a restart before the cable shows up. A cable already installed but
-//! not tidied gets the tidy alone, from its own button.
-//!
-//! What the screen shows ([`shows`]) and the unpacking ([`unzip_to`]) are plain code, tested
-//! anywhere; starting the setup elevated is Windows only.
-
 use eframe::egui;
 use std::path::Path;
 use std::sync::{Arc, Mutex};
 
-/// Where the driver pack is downloaded from, and its SHA256 in hex.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Pack {
     pub url: String,
@@ -20,7 +9,6 @@ pub struct Pack {
 }
 
 impl Pack {
-    /// VB-Audio's pack, pinned in `download`.
     pub fn vbcable() -> Pack {
         Pack {
             url: crate::download::VBCABLE_URL.into(),
@@ -34,7 +22,6 @@ impl Pack {
 pub enum Setup {
     #[default]
     Idle,
-    /// The pack is downloading: bytes so far, and the size when VB-Audio's server gives one.
     Downloading {
         got: u64,
         total: Option<u64>,
@@ -50,9 +37,7 @@ pub enum Setup {
 pub enum Failure {
     /// The user turned Windows' admin prompt down.
     Refused,
-    /// The pack couldn't be downloaded: no connection, VB-Audio unreachable, an HTTP error.
-    Offline,
-    /// The downloaded pack isn't the one pinned: VB-Audio changed it.
+    Unreachable,
     Changed,
     /// Anything else, in a few words.
     Other(String),
@@ -61,12 +46,13 @@ pub enum Failure {
 /// What the place for a missing VB-CABLE shows.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) enum Shows {
-    /// No download offered (not Windows): the steps and link to VB-Audio's site.
     Link,
     /// The "Set up the mic" button, with what went wrong last time, if anything.
     Button(Option<Failure>),
-    /// The pack is downloading: bytes so far, and the size if known.
-    Downloading { got: u64, total: Option<u64> },
+    Downloading {
+        got: u64,
+        total: Option<u64>,
+    },
     /// The setup is running.
     Running,
     /// Restart Windows.
@@ -88,7 +74,6 @@ pub(crate) fn tidy_shows(setup: &Setup) -> Shows {
 /// Tidies an installed cable; blocks until it ends.
 pub type Tidier = fn() -> Result<(), Failure>;
 
-/// What to show for a missing cable, given whether the app offers to download the pack.
 pub(crate) fn shows(offered: bool, setup: &Setup) -> Shows {
     match (offered, setup) {
         (false, _) => Shows::Link,
@@ -100,24 +85,18 @@ pub(crate) fn shows(offered: bool, setup: &Setup) -> Shows {
     }
 }
 
-/// How far a download is, as the screen says it: a whole percent when the size is known
-/// (none: a spinner and the megabytes so far).
 pub(crate) fn percent(got: u64, total: Option<u64>) -> Option<u64> {
     total.filter(|&t| t > 0).map(|t| got.min(t) * 100 / t)
 }
 
-/// Megabytes, with one decimal, for the download's progress.
 pub(crate) fn megabytes(bytes: u64) -> String {
     format!("{:.1}", bytes as f64 / 1_000_000.0)
 }
 
-/// Runs a setup from the downloaded, checked pack's bytes; blocks until it ends.
 pub type Runner = fn(&[u8]) -> Result<(), Failure>;
 
-/// Downloads `pack`, telling `progress` how far it is, and checks its SHA256: nothing comes
-/// back unless it matches.
 fn get(pack: &Pack, progress: impl FnMut(u64, Option<u64>)) -> Result<Vec<u8>, Failure> {
-    let bytes = crate::download::fetch(&pack.url, progress).map_err(|_| Failure::Offline)?;
+    let bytes = crate::download::fetch(&pack.url, progress).map_err(|_| Failure::Unreachable)?;
     if crate::download::matches(&bytes, &pack.sha256) {
         Ok(bytes)
     } else {
@@ -125,8 +104,6 @@ fn get(pack: &Pack, progress: impl FnMut(u64, Option<u64>)) -> Result<Vec<u8>, F
     }
 }
 
-/// The button's state: where the pack comes from, how to run it, and where the last click
-/// got to.
 #[derive(Clone)]
 pub(crate) struct CableSetup {
     pack: Option<Pack>,
@@ -138,7 +115,6 @@ pub(crate) struct CableSetup {
 
 impl Default for CableSetup {
     fn default() -> CableSetup {
-        // Only Windows uses VB-CABLE; elsewhere a missing cable never shows outside tests.
         CableSetup::with(cfg!(windows).then(Pack::vbcable), run)
     }
 }
@@ -176,8 +152,6 @@ impl CableSetup {
         )
     }
 
-    /// Starts the download, then the setup, on its own thread; `ctx` repaints as the
-    /// download goes and when it ends.
     pub(crate) fn start(&self, ctx: &egui::Context) {
         let Some(pack) = self.pack.clone() else {
             return;
@@ -199,8 +173,6 @@ impl CableSetup {
     }
 }
 
-/// Runs `job` on its own thread unless one runs already, keeping where it got to in `state`
-/// (`first` until the job says otherwise).
 fn start_job(
     state: &Arc<Mutex<Setup>>,
     ctx: &egui::Context,
@@ -224,7 +196,7 @@ fn start_job(
     });
 }
 
-pub use crate::cable_unzip::unzip_to;
+use crate::cable_unzip::unzip_to;
 
 /// Unpacks the pack to a fresh temp folder, runs the admin step (setup, then tidy) there
 /// behind one admin prompt, and removes the folder.
@@ -421,7 +393,7 @@ mod tests {
         assert_eq!(shows(true, &Setup::Done), Shows::Restart);
         for failure in [
             Failure::Refused,
-            Failure::Offline,
+            Failure::Unreachable,
             Failure::Changed,
             Failure::Other("x".into()),
         ] {

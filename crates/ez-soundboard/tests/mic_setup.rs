@@ -98,9 +98,13 @@ fn download(url: &str, sha: &str, runner: Runner) -> Harness<'static, App> {
         cable_missing: true,
         ..MicStatus::default()
     }));
-    let app = App::default()
-        .with_mic_status(status)
-        .with_cable_setup(url, sha, runner);
+    let app = App::default().with_mic_status(status).with_cable_setup(
+        Pack {
+            url: url.into(),
+            sha256: sha.into(),
+        },
+        runner,
+    );
     let mut h = Harness::new_ui_state(|ui, app: &mut App| app.ui(ui), app);
     h.run();
     h.get_by_label("Mic setup").click();
@@ -114,7 +118,7 @@ fn bundled(runner: Runner) -> (Harness<'static, App>, Server) {
     (download(&server.url, &sha256(PACK), runner), server)
 }
 
-use ez_soundboard::cable_setup::{Failure, Runner};
+use ez_soundboard::cable_setup::{Failure, Pack, Runner};
 
 /// Steps `h` until a label containing `text` shows (the setup runs on its own thread).
 fn until(h: &mut Harness<'static, App>, text: &str) {

@@ -1,16 +1,5 @@
 #!/usr/bin/env bash
-# Checks a folder (a public checkout) for private details before it goes out.
-#
-#   scripts/public-export.sh --audit <dir>
-#
-# Reads the patterns and the allow list from scripts/public-export-patterns.txt (or the
-# file EZSB_EXPORT_PATTERNS names). Prints `file:line: pattern` for each hit and exits 1;
-# exits 0 when clean, 2 on a usage error. Text files are checked line by line against
-# every pattern; binary files only for the `email` pattern (reported as `file: email`).
-# The .git folder is skipped.
 set -euo pipefail
-# Bytes, not characters: under a UTF-8 locale grep treats a line with a non-UTF-8 byte
-# as binary and doesn't print the hit.
 export LC_ALL=C
 
 usage() { echo "usage: $0 <public checkout> [<private commit>] | --audit <dir>" >&2; exit 2; }
@@ -28,7 +17,6 @@ audit() {
         case "$kind" in
             deny) read -r label re <<< "$rest"; labels+=("$label"); res+=("$re") ;;
             allow)
-                # The reason follows as ` # comment`.
                 rest=$(printf '%s\n' "$rest" | sed -E 's/[[:space:]]+#.*$//')
                 allows+=("$rest") ;;
         esac
@@ -38,7 +26,6 @@ audit() {
     while IFS= read -r -d '' f; do
         rel=${f#"$dir"/}
         if [ -s "$f" ] && ! grep -Iq . "$f"; then
-            # Binary: the email only.
             for i in "${!labels[@]}"; do
                 if [ "${labels[$i]}" = email ] && grep -aqEi -- "${res[$i]}" "$f"; then
                     echo "$rel: email"; hits=$((hits + 1))

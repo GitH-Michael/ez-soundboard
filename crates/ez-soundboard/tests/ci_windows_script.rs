@@ -67,7 +67,7 @@ fn names(dir: &Path) -> Vec<String> {
 }
 
 #[test]
-fn builds_in_a_fresh_target_and_leaves_exactly_the_exe_and_the_zip() {
+fn builds_in_a_fresh_target_and_leaves_exactly_the_exe_the_zip_licence_and_credits() {
     let dir = temp("ok");
     fs::create_dir_all(dir.join("dist")).unwrap();
     fs::write(dir.join("dist/old.exe"), "stale").unwrap();
@@ -88,6 +88,8 @@ fn builds_in_a_fresh_target_and_leaves_exactly_the_exe_and_the_zip() {
     assert_eq!(
         names(&dir.join("dist")),
         [
+            "CREDITS.md".to_string(),
+            "LICENSE".to_string(),
             format!("ez-soundboard-{version}-windows-x86_64-portable.exe"),
             format!("ez-soundboard-{version}-windows-x86_64.zip"),
         ]

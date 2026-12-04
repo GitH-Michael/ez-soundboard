@@ -11,31 +11,9 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
-fn root() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
-}
-
-fn patterns_file() -> PathBuf {
-    root().join("scripts/public-export-patterns.txt")
-}
-
-fn no_patterns() -> bool {
-    let missing = !patterns_file().exists();
-    if missing {
-        eprintln!("skipped: no patterns file (the public copy)");
-    }
-    missing
-}
-
-/// The private email, as the patterns file names it.
-fn email() -> String {
-    let text = fs::read_to_string(patterns_file()).unwrap();
-    let line = text
-        .lines()
-        .find(|l| l.starts_with("deny email "))
-        .expect("email pattern");
-    line["deny email ".len()..].replace('\\', "")
-}
+#[path = "support/export.rs"]
+mod export;
+use export::{email, no_patterns, patterns_file, root};
 
 fn audit(dir: &Path, patterns: Option<&Path>) -> Output {
     let mut cmd = Command::new("bash");
@@ -62,7 +40,7 @@ fn stdout(o: &Output) -> String {
 
 #[test]
 fn clean_folder_passes() {
-    if no_patterns() {
+    if no_patterns(76) {
         return;
     }
     let dir = fixture("clean");
@@ -78,7 +56,7 @@ fn clean_folder_passes() {
 
 #[test]
 fn each_pattern_is_named_with_file_and_line() {
-    if no_patterns() {
+    if no_patterns(76) {
         return;
     }
     let dir = fixture("dirty");
@@ -122,7 +100,7 @@ fn each_pattern_is_named_with_file_and_line() {
 
 #[test]
 fn allow_listed_line_is_not_reported() {
-    if no_patterns() {
+    if no_patterns(76) {
         return;
     }
     let dir = fixture("allow");
@@ -144,7 +122,7 @@ fn allow_listed_line_is_not_reported() {
 
 #[test]
 fn address_at_the_end_of_a_sentence_is_reported() {
-    if no_patterns() {
+    if no_patterns(76) {
         return;
     }
     let dir = fixture("fullstop");
@@ -160,7 +138,7 @@ fn address_at_the_end_of_a_sentence_is_reported() {
 
 #[test]
 fn line_with_a_non_utf8_byte_is_checked_under_a_utf8_locale() {
-    if no_patterns() {
+    if no_patterns(76) {
         return;
     }
     let dir = fixture("latin1");
@@ -183,7 +161,7 @@ fn line_with_a_non_utf8_byte_is_checked_under_a_utf8_locale() {
 
 #[test]
 fn allow_entry_with_a_trailing_reason_comment_works() {
-    if no_patterns() {
+    if no_patterns(76) {
         return;
     }
     let dir = fixture("allowcomment");
@@ -209,7 +187,7 @@ fn allow_entry_with_a_trailing_reason_comment_works() {
 
 #[test]
 fn binary_file_is_checked_for_the_email_only() {
-    if no_patterns() {
+    if no_patterns(76) {
         return;
     }
     let dir = fixture("binary");

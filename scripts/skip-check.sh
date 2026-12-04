@@ -1,11 +1,4 @@
 #!/usr/bin/env bash
-# Runs a test command (cargo test ... -- --show-output) and fails when a test printed a
-# `skipped` or `skipping` line that names no ticket number as (#NN), or when a test
-# binary's output has no `successes:` section (the command lacks -- --show-output):
-#
-#   scripts/skip-check.sh cargo test -- --show-output
-#
-# A failing command keeps its exit code. Tests in tests/skip_check.rs.
 set -uo pipefail
 
 if [ $# -eq 0 ]; then

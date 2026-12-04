@@ -13,30 +13,9 @@ use std::process::{Command, Output};
 
 const IDENTITY: &str = "GitH-Michael <96454903+GitH-Michael@users.noreply.github.com>";
 
-fn root() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
-}
-
-fn patterns_file() -> PathBuf {
-    root().join("scripts/public-export-patterns.txt")
-}
-
-fn no_patterns() -> bool {
-    let missing = !patterns_file().exists();
-    if missing {
-        eprintln!("skipped: no patterns file (the public copy)");
-    }
-    missing
-}
-
-fn email() -> String {
-    let text = fs::read_to_string(patterns_file()).unwrap();
-    let line = text
-        .lines()
-        .find(|l| l.starts_with("deny email "))
-        .expect("email pattern");
-    line["deny email ".len()..].replace('\\', "")
-}
+#[path = "support/export.rs"]
+mod export;
+use export::{email, no_patterns, root};
 
 fn git(dir: &Path, args: &[&str]) -> String {
     let out = Command::new("git")
@@ -130,7 +109,7 @@ fn ok(out: &Output) {
 
 #[test]
 fn first_export_leaves_private_files_out_and_commits_as_no_reply() {
-    if no_patterns() {
+    if no_patterns(79) {
         return;
     }
     let f = fixture("first");
@@ -153,7 +132,7 @@ fn first_export_leaves_private_files_out_and_commits_as_no_reply() {
 
 #[test]
 fn second_export_adds_one_release_commit_and_removes_deleted_files() {
-    if no_patterns() {
+    if no_patterns(79) {
         return;
     }
     let f = fixture("second");
@@ -186,7 +165,7 @@ fn second_export_adds_one_release_commit_and_removes_deleted_files() {
 
 #[test]
 fn private_line_in_an_exported_file_refuses_without_a_commit() {
-    if no_patterns() {
+    if no_patterns(79) {
         return;
     }
     let f = fixture("refuse");
@@ -206,7 +185,7 @@ fn private_line_in_an_exported_file_refuses_without_a_commit() {
 
 #[test]
 fn release_workflow_goes_to_github_workflows() {
-    if no_patterns() {
+    if no_patterns(79) {
         return;
     }
     let f = fixture("workflow");
@@ -222,7 +201,7 @@ fn release_workflow_goes_to_github_workflows() {
 
 #[test]
 fn exporting_this_repository_passes_the_audit() {
-    if no_patterns() {
+    if no_patterns(79) {
         return;
     }
     let base = std::env::temp_dir().join(format!("ezsb-export-{}-self", std::process::id()));
@@ -272,7 +251,7 @@ fn refused_without_change(f: &Fixture, kept: &Path, text: &str) {
 
 #[test]
 fn folder_with_files_but_no_repository_is_refused() {
-    if no_patterns() {
+    if no_patterns(79) {
         return;
     }
     let f = fixture("notrepo");
@@ -283,7 +262,7 @@ fn folder_with_files_but_no_repository_is_refused() {
 
 #[test]
 fn the_private_checkout_itself_is_refused() {
-    if no_patterns() {
+    if no_patterns(79) {
         return;
     }
     let mut f = fixture("self-target");
@@ -296,7 +275,7 @@ fn the_private_checkout_itself_is_refused() {
 
 #[test]
 fn repository_with_commits_under_another_address_is_refused() {
-    if no_patterns() {
+    if no_patterns(79) {
         return;
     }
     let f = fixture("other-repo");
@@ -311,7 +290,7 @@ fn repository_with_commits_under_another_address_is_refused() {
 
 #[test]
 fn refused_audit_on_a_later_release_leaves_public_unchanged_and_export_again_works() {
-    if no_patterns() {
+    if no_patterns(79) {
         return;
     }
     let f = fixture("again");
@@ -338,7 +317,7 @@ fn refused_audit_on_a_later_release_leaves_public_unchanged_and_export_again_wor
 
 #[test]
 fn repository_with_no_commits_but_files_is_refused() {
-    if no_patterns() {
+    if no_patterns(79) {
         return;
     }
     let f = fixture("empty-repo");
@@ -346,4 +325,44 @@ fn repository_with_no_commits_but_files_is_refused() {
     git(&f.public, &["init", "-q", "-b", "main"]);
     write(&f.public, "draft.txt", "unsaved\n");
     refused_without_change(&f, &f.public.join("draft.txt"), "unsaved\n");
+}
+
+#[test]
+fn export_into_a_new_empty_folder_makes_exactly_one_commit() {
+    if no_patterns(91) {
+        return;
+    }
+    let f = fixture("empty-folder");
+    fs::create_dir_all(&f.public).unwrap();
+    ok(&export(&f));
+    assert_eq!(git(&f.public, &["log", "--format=%s"]), "Release v0.2.0");
+}
+
+#[test]
+fn re_export_without_change_makes_no_commit_and_says_so() {
+    if no_patterns(91) {
+        return;
+    }
+    let f = fixture("unchanged");
+    ok(&export(&f));
+    let out = export(&f);
+    ok(&out);
+    assert!(String::from_utf8_lossy(&out.stdout).contains("nothing changed"));
+    assert_eq!(git(&f.public, &["rev-list", "--count", "HEAD"]), "1");
+}
+
+#[test]
+fn re_export_of_changed_files_at_the_same_version_makes_one_commit_naming_it() {
+    if no_patterns(91) {
+        return;
+    }
+    let f = fixture("same-version");
+    ok(&export(&f));
+    write(&f.private, "README.md", "A better soundboard.\n");
+    git(&f.private, &["commit", "-q", "-am", "readme"]);
+    ok(&export(&f));
+    assert_eq!(
+        git(&f.public, &["log", "--format=%s"]),
+        "Release v0.2.0\nRelease v0.2.0"
+    );
 }

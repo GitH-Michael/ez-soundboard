@@ -13,7 +13,11 @@ separate public repository, with a fresh history and no private details.
    `publish/github/release.yml` at `.github/workflows/release.yml`, and runs the audit.
 2. **Audit**. The export refuses, with no commit, when any file has a private line: it
    prints `file:line: pattern` for each. Fix the line in the private repo, commit, and
-   export again. `scripts/public-export.sh --audit <folder>` runs the audit alone.
+   export again. `scripts/public-export.sh --audit <folder>` runs the audit alone: it
+   reads the patterns and the allow list from `scripts/public-export-patterns.txt` (or
+   the file `EZSB_EXPORT_PATTERNS` names), checks text files line by line against every
+   pattern and binary files only for the `email` pattern (`file: email`), skips `.git`,
+   and exits 0 when clean, 1 with hits, 2 on a usage error.
 3. **Commit**. On a clean audit the export commits "Release vX.Y.Z" (the version from
    `Cargo.toml`) under the public no-reply identity; the first export creates the
    repository. Files removed in private are removed in public. The script never pushes

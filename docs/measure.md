@@ -15,3 +15,12 @@ Moved from AGENTS.md "Run and test" (2026-11-27). Commands run from the checkout
   and the driver from a cold disk (seconds on a hard disk), the warm start shows the program's own time. A
   desktop's numbers are an owner job. `scripts/dev.sh scripts/check-window-wait.sh` (fast) checks that the
   start timing sees a window within 30 ms of its coming.
+
+## Timing under load
+
+`scripts/dev.sh scripts/load-loop.sh <runs> <busy loops> <cargo test args...>`, for example
+`scripts/dev.sh scripts/load-loop.sh 20 24 -p ez-soundboard --test virtual_mic`, runs a test again and again
+beside busy loops, to catch the timing failures a busy machine brings out. It builds once, starts the busy
+loops (two per core is a load average around 30 on a 12-thread machine), then runs the test `<runs>` times,
+each in a fresh `scripts/pipewire-session.sh`. It prints one line per run and the output of each failed run,
+and exits 1 if any run failed.

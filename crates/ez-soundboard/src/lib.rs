@@ -241,14 +241,7 @@ impl App {
         self
     }
 
-    /// The same app downloading VB-CABLE's pack from another place (its URL and SHA256 in
-    /// hex) and setting it up with another runner, in place of VB-Audio's and the admin step
-    /// (tests).
-    pub fn with_cable_setup(mut self, url: &str, sha256: &str, runner: cable_setup::Runner) -> App {
-        let pack = cable_setup::Pack {
-            url: url.into(),
-            sha256: sha256.into(),
-        };
+    pub fn with_cable_setup(mut self, pack: cable_setup::Pack, runner: cable_setup::Runner) -> App {
         self.cable_setup = cable_setup::CableSetup::with(Some(pack), runner);
         self
     }

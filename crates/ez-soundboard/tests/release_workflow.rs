@@ -9,7 +9,7 @@ fn workflow() -> Option<String> {
     match std::fs::read_to_string(&path) {
         Ok(text) => Some(text),
         Err(_) => {
-            println!("skipped: no publish/github/release.yml (the public copy)");
+            println!("skipped: no publish/github/release.yml (the public copy, #80)");
             None
         }
     }
@@ -101,6 +101,25 @@ fn release_notes_carry_the_signing_credit_and_policy_link() {
     assert!(text
         .contains("Free code signing provided by SignPath.io, certificate by SignPath Foundation"));
     assert!(text.contains("/blob/${TAG}/CODE_SIGNING_POLICY.md"));
+}
+
+#[test]
+fn the_signed_zip_and_the_release_carry_license_and_credits_beside_the_exe() {
+    let Some(text) = workflow() else { return };
+    let jobs = &text[text.find("\njobs:").expect("jobs")..];
+    let job = block(jobs, "  release:");
+    let zip = job
+        .iter()
+        .find(|l| l.trim_start().starts_with("zip "))
+        .expect("a zip line");
+    let upload = job
+        .iter()
+        .find(|l| l.contains("gh release upload"))
+        .expect("an upload line");
+    for name in ["LICENSE", "CREDITS.md"] {
+        assert!(zip.contains(name), "the signed zip lacks {name}: {zip}");
+        assert!(upload.contains(name), "the release lacks {name}: {upload}");
+    }
 }
 
 #[test]

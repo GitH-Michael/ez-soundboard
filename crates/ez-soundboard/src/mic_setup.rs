@@ -201,8 +201,6 @@ pub(crate) const HAS_MIC: bool = cfg!(any(target_os = "linux", windows));
 /// Whether the virtual mic is VB-CABLE's "CABLE Output" (Windows).
 const CABLE: bool = cfg!(windows);
 
-/// VB-CABLE isn't installed: what it is, then the "Set up the mic" button when the exe
-/// downloads VB-CABLE (Windows), else where to get it and what to choose in calls.
 pub(crate) fn cable_missing(ui: &mut egui::Ui, setup: &CableSetup) {
     ui.colored_label(ui.visuals().warn_fg_color, t!("mic_setup.cable_missing"));
     ui.add_space(8.0);
@@ -247,7 +245,7 @@ pub(crate) fn cable_missing(ui: &mut egui::Ui, setup: &CableSetup) {
     if let Some(failure) = failure {
         let text = match failure {
             Failure::Refused => t!("mic_setup.cable_setup_refused"),
-            Failure::Offline => t!("mic_setup.cable_setup_offline"),
+            Failure::Unreachable => t!("mic_setup.cable_setup_offline"),
             Failure::Changed => t!("mic_setup.cable_setup_changed"),
             Failure::Other(reason) => t!("mic_setup.cable_setup_failed", reason = reason),
         };
@@ -300,8 +298,7 @@ pub(crate) fn cable_untidy(ui: &mut egui::Ui, setup: &CableSetup) {
     if let Some(failure) = failure {
         let text = match failure {
             Failure::Refused => t!("mic_setup.cable_tidy_refused"),
-            // The tidy downloads nothing: these come only from the setup.
-            Failure::Offline => t!("mic_setup.cable_setup_offline"),
+            Failure::Unreachable => t!("mic_setup.cable_setup_offline"),
             Failure::Changed => t!("mic_setup.cable_setup_changed"),
             Failure::Other(reason) => t!("mic_setup.cable_tidy_failed", reason = reason),
         };

@@ -1,13 +1,4 @@
 #!/usr/bin/env bash
-# Runs a test again and again beside busy loops, to catch the timing failures a busy machine
-# brings out. In the dev container, as one heavy job:
-#
-#   e.g. scripts/load-loop.sh 20 24 -p ez-soundboard --test virtual_mic
-#
-# Builds once first, then starts the busy loops (two per core is a load average around 30 on
-# a 12-thread machine), then runs the test <runs> times, each in a fresh
-# scripts/pipewire-session.sh. Prints one line per run and the output of each failed run;
-# exits 1 if any run failed.
 set -uo pipefail
 
 if [ $# -lt 3 ]; then
