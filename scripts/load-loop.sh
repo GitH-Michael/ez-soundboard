@@ -2,7 +2,6 @@
 # Runs a test again and again beside busy loops, to catch the timing failures a busy machine
 # brings out. In the dev container, as one heavy job:
 #
-#   wf heavy --timeout 3600 -- scripts/dev.sh scripts/load-loop.sh <runs> <busy loops> <cargo test args...>
 #   e.g. scripts/load-loop.sh 20 24 -p ez-soundboard --test virtual_mic
 #
 # Builds once first, then starts the busy loops (two per core is a load average around 30 on

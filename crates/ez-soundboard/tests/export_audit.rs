@@ -93,13 +93,14 @@ fn each_pattern_is_named_with_file_and_line() {
         format!("lan {}.0.0.5", 10),
         format!("lan {}.168.1.20", 192),
         format!("lan {}.20.3.4", 172),
+        format!("run `{} heavy -- x`", "wf"),
     ];
     let text = format!("fine\n{}\n", lines.join("\n"));
     fs::write(dir.join("docs/notes.md"), text).unwrap();
     let out = audit(&dir, None);
     assert_eq!(out.status.code(), Some(1));
     let got = stdout(&out);
-    let labels: [&str; 10] = [
+    let labels: [&str; 11] = [
         "email",
         &format!("{}{}", "mu", "rim"),
         &format!("{}{}", "Mint", "Sect"),
@@ -110,6 +111,7 @@ fn each_pattern_is_named_with_file_and_line() {
         "LAN-10",
         "LAN-192.168",
         "LAN-172",
+        "wf",
     ];
     for (i, label) in labels.iter().enumerate() {
         let want = format!("docs/notes.md:{}: {label}\n", i + 2);

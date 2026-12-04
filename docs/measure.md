@@ -3,7 +3,7 @@
 Moved from AGENTS.md "Run and test" (2026-11-27). Commands run from the checkout root.
 
 - Measure the spec's resource targets (slow, ~4 min; release build first, needs the container rebuilt with
-  strace): `wf heavy -- scripts/dev.sh scripts/measure.sh` generates 200 sounds and, under a headless PipeWire,
+  strace): `scripts/dev.sh scripts/measure.sh` generates 200 sounds and, under a headless PipeWire,
   prints the first start-to-window and a second (warm) one, memory (with the OpenGL driver's and the heap's
   share) and idle CPU over 60 s open and hidden to a stand-in tray, click / hotkey / command to the first sound
   a call app recording the mic hears (8 rounds each, the slowest judged, each slow round with the pages it read
