@@ -323,6 +323,45 @@ fn the_virtual_mic_carries_sounds_and_the_real_mic_and_goes_with_the_app() {
     });
 }
 
+/// The state `pw-dump` gives the app's real-mic capture node ("running", "idle", ...).
+fn real_mic_capture_state() -> String {
+    let dump: serde_yaml_ng::Value = serde_yaml_ng::from_str(&pw("pw-dump", &[])).unwrap();
+    let objects = dump.as_sequence().cloned().unwrap_or_default();
+    objects
+        .iter()
+        .map(|o| &o["info"])
+        .find(|info| info["props"]["node.name"].as_str() == Some("ez-soundboard-real-mic"))
+        .and_then(|info| info["state"].as_str())
+        .unwrap_or("absent")
+        .to_string()
+}
+
+#[test]
+fn the_real_mic_is_captured_only_while_the_virtual_mic_is_recorded_from() {
+    if !in_session() {
+        eprintln!("skipped: run under scripts/pipewire-session.sh");
+        return;
+    }
+    let board = Board::start("recorded", 1, "mute_voice = false");
+    wait_until("the real-mic capture node there", || {
+        real_mic_capture_state() != "absent"
+    });
+    let idle = real_mic_capture_state();
+    assert_ne!(idle, "running", "captured with no recorder");
+
+    let rec = board.record();
+    wait_until("the real-mic capture running while recorded", || {
+        real_mic_capture_state() == "running"
+    });
+
+    rec.wait(1.5);
+    rec.stop();
+    wait_until(
+        "the real-mic capture idle again once the recorder stops",
+        || real_mic_capture_state() != "running",
+    );
+}
+
 #[test]
 fn with_mute_voice_on_the_real_mic_is_silent_while_a_sound_plays_and_heard_after() {
     if !in_session() {

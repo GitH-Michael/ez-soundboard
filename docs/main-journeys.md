@@ -3,7 +3,7 @@ End-to-end tests, one per path a user takes (kit rule 2026-11-25). All run in th
 "real" = the ez-soundboard binary under Xvfb, "harness" = egui_kittest clicking the real widgets in the test
 process. `journeys.rs` drives the real window as a person does: it finds each button by its label (on the
 accessibility bus, as a screen reader would), clicks it with the mouse, types with the keyboard, and records
-the sound on "ez-soundboard mic". Full table: `.workflow/notes/main-journeys-explore.md`.
+the sound on "ez-soundboard mic".
 - First start: `journeys.rs` first_start… (real: welcome screen, folder dialog, board); default-mic setup:
   `default_mic.rs` (real), `first_run.rs` (harness).
 - Add a folder tab, click a sound, hear it on "ez-soundboard mic": `journeys.rs` a_click… (real, mouse);

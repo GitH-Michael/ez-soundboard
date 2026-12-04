@@ -72,13 +72,14 @@ fn each_pattern_is_named_with_file_and_line() {
         format!("lan {}.168.1.20", 192),
         format!("lan {}.20.3.4", 172),
         format!("run `{} heavy -- x`", "wf"),
+        format!("see `.{}/notes/x.md`", "workflow"),
     ];
     let text = format!("fine\n{}\n", lines.join("\n"));
     fs::write(dir.join("docs/notes.md"), text).unwrap();
     let out = audit(&dir, None);
     assert_eq!(out.status.code(), Some(1));
     let got = stdout(&out);
-    let labels: [&str; 11] = [
+    let labels: [&str; 12] = [
         "email",
         &format!("{}{}", "mu", "rim"),
         &format!("{}{}", "Mint", "Sect"),
@@ -90,6 +91,7 @@ fn each_pattern_is_named_with_file_and_line() {
         "LAN-192.168",
         "LAN-172",
         "wf",
+        "workflow",
     ];
     for (i, label) in labels.iter().enumerate() {
         let want = format!("docs/notes.md:{}: {label}\n", i + 2);
@@ -106,7 +108,7 @@ fn allow_listed_line_is_not_reported() {
     let dir = fixture("allow");
     let patterns = dir.join("patterns.txt");
     let real = fs::read_to_string(patterns_file()).unwrap();
-    fs::write(&patterns, format!("{real}\nallow sdk-version = \n")).unwrap();
+    fs::write(&patterns, format!("{real}\nallow LAN-10 sdk-version = \n")).unwrap();
     fs::write(
         dir.join("docs/a.md"),
         format!("sdk-version = {}.0.0.1\nhost {}.0.0.1\n", 10, 10),
@@ -170,7 +172,7 @@ fn allow_entry_with_a_trailing_reason_comment_works() {
     fs::write(
         &patterns,
         format!(
-            "{real}\nallow windows-sdk = \"10\\.0\\.[0-9.]+\"   # a version number that looks like an address\n"
+            "{real}\nallow LAN-10 windows-sdk = \"10\\.0\\.[0-9.]+\"   # a version number that looks like an address\n"
         ),
     )
     .unwrap();
@@ -183,6 +185,80 @@ fn allow_entry_with_a_trailing_reason_comment_works() {
     .unwrap();
     let out = audit(&audited, Some(&patterns));
     assert!(out.status.success(), "{}", stdout(&out));
+}
+
+#[test]
+fn allow_entry_excuses_only_its_own_pattern() {
+    if no_patterns(95) {
+        return;
+    }
+    let dir = fixture("allowonelabel");
+    fs::write(
+        dir.join("docs/a.sh"),
+        format!("left_out=('.workflow/*')   # host {}.168.1.20\n", 192),
+    )
+    .unwrap();
+    let out = audit(&dir, None);
+    assert_eq!(stdout(&out), "docs/a.sh:1: LAN-192.168\n");
+    assert_eq!(out.status.code(), Some(1));
+}
+
+fn audit_with_extra_entry(name: &str, entry: &str) -> Output {
+    let dir = fixture(name);
+    let patterns = dir.join("patterns.txt");
+    let real = fs::read_to_string(patterns_file()).unwrap();
+    fs::write(&patterns, format!("{real}\n{entry}\n")).unwrap();
+    let audited = dir.join("audited");
+    fs::create_dir_all(&audited).unwrap();
+    fs::write(audited.join("a.md"), "fine\n").unwrap();
+    audit(&audited, Some(&patterns))
+}
+
+#[test]
+fn allow_entry_without_a_regex_is_a_usage_error() {
+    if no_patterns(96) {
+        return;
+    }
+    let out = audit_with_extra_entry("allownore", "allow workflow   # reason");
+    assert_eq!(out.status.code(), Some(2));
+    let err = String::from_utf8_lossy(&out.stderr);
+    assert!(err.contains("allow workflow"), "{err}");
+}
+
+#[test]
+fn allow_entry_with_an_unknown_label_is_a_usage_error() {
+    if no_patterns(96) {
+        return;
+    }
+    let out = audit_with_extra_entry("allownolabel", "allow nosuchlabel x");
+    assert_eq!(out.status.code(), Some(2));
+    let err = String::from_utf8_lossy(&out.stderr);
+    assert!(err.contains("allow nosuchlabel x"), "{err}");
+}
+
+#[test]
+fn allow_regex_containing_space_hash_is_read_whole() {
+    if no_patterns(97) {
+        return;
+    }
+    let dir = fixture("allowhash");
+    let patterns = dir.join("patterns.txt");
+    let real = fs::read_to_string(patterns_file()).unwrap();
+    fs::write(
+        &patterns,
+        format!("{real}\nallow LAN-10 ^host #lab   # a reason\n"),
+    )
+    .unwrap();
+    let audited = dir.join("audited");
+    fs::create_dir_all(&audited).unwrap();
+    fs::write(
+        audited.join("v.md"),
+        format!("host #lab {}.0.0.1\nhost {}.0.0.2\n", 10, 10),
+    )
+    .unwrap();
+    let out = audit(&audited, Some(&patterns));
+    assert_eq!(stdout(&out), "v.md:2: LAN-10\n");
+    assert_eq!(out.status.code(), Some(1));
 }
 
 #[test]

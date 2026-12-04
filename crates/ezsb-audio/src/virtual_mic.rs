@@ -2,11 +2,6 @@
 //! Windows, VB-CABLE: see [`cable`]). It
 //! carries the mic bus (from a [`MicTap`]) plus the user's real mic (the system's default
 //! source), so the others hear the voice and the sounds.
-//!
-//! The source is a stream of the app's own PipeWire connection (`media.class=Audio/Source`),
-//! so the server removes it, and every link to it, when the app ends, even when it is
-//! killed (spike: `.workflow/notes/7-spike.md`). The real mic is captured only while
-//! something records from the virtual mic.
 
 use std::sync::{Arc, Mutex};
 

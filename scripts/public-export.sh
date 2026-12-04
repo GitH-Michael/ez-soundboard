@@ -11,16 +11,24 @@ audit() {
     [ -d "$dir" ] || { echo "not a folder: $dir" >&2; exit 2; }
     [ -r "$patterns_file" ] || { echo "no patterns file: $patterns_file" >&2; exit 2; }
 
-    local -a labels=() res=() allows=()
+    local -a labels=() res=() allows=() allow_labels=()
     local kind label re rest
     while read -r kind rest; do
         case "$kind" in
             deny) read -r label re <<< "$rest"; labels+=("$label"); res+=("$re") ;;
             allow)
-                rest=$(printf '%s\n' "$rest" | sed -E 's/[[:space:]]+#.*$//')
-                allows+=("$rest") ;;
+                rest=$(printf '%s\n' "$rest" | sed -E 's/[[:space:]]+#([[:space:]].*)?$//')
+                read -r label re <<< "$rest"; allow_labels+=("$label"); allows+=("$re") ;;
         esac
     done < "$patterns_file"
+
+    local known a i
+    for a in "${!allows[@]}"; do
+        [ -n "${allows[$a]}" ] || { echo "allow entry without a regex: allow ${allow_labels[$a]}" >&2; exit 2; }
+        known=0
+        for i in "${!labels[@]}"; do [ "${labels[$i]}" = "${allow_labels[$a]}" ] && known=1; done
+        [ "$known" = 1 ] || { echo "allow entry names no deny pattern: allow ${allow_labels[$a]} ${allows[$a]}" >&2; exit 2; }
+    done
 
     local hits=0 f i rel lineno text a excused
     while IFS= read -r -d '' f; do
@@ -36,8 +44,9 @@ audit() {
         for i in "${!labels[@]}"; do
             while IFS=: read -r lineno text; do
                 excused=
-                for a in "${allows[@]+"${allows[@]}"}"; do
-                    if printf '%s\n' "$text" | grep -qEi -- "$a"; then excused=1; break; fi
+                for a in "${!allows[@]}"; do
+                    [ "${allow_labels[$a]}" = "${labels[$i]}" ] || continue
+                    if printf '%s\n' "$text" | grep -qEi -- "${allows[$a]}"; then excused=1; break; fi
                 done
                 [ -n "$excused" ] && continue
                 echo "$rel:$lineno: ${labels[$i]}"; hits=$((hits + 1))

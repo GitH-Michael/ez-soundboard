@@ -61,7 +61,7 @@ fn fixture(name: &str) -> Fixture {
     write(&private, "docs/old.md", "Old notes.\n");
     write(
         &private,
-        ".workflow/STATE.md",
+        &format!(".{}/STATE.md", "workflow"),
         &format!("on {}{}\n", "mu", "rim"),
     );
     write(&private, ".env.local", &format!("HOST={}.168.1.20\n", 192));

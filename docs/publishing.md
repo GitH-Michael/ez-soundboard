@@ -17,7 +17,13 @@ separate public repository, with a fresh history and no private details.
    reads the patterns and the allow list from `scripts/public-export-patterns.txt` (or
    the file `EZSB_EXPORT_PATTERNS` names), checks text files line by line against every
    pattern and binary files only for the `email` pattern (`file: email`), skips `.git`,
-   and exits 0 when clean, 1 with hits, 2 on a usage error.
+   excuses a line from one pattern when it matches an allow entry for that pattern
+   (`allow <pattern> <regex>   # reason`; it is still checked against all the others),
+   and exits 0 when clean, 1 with hits, 2 on a usage error (including an allow entry
+   with no regex or naming no `deny` pattern). The reason comment starts at the
+   first `#` that has whitespace before it and whitespace or the line end after it;
+   a ` #` followed by anything else (such as `a #b`) stays in the regex. To match a
+   literal ` # ` in a regex, write it as `[ ]#[ ]`.
 3. **Commit**. On a clean audit the export commits "Release vX.Y.Z" (the version from
    `Cargo.toml`) under the public no-reply identity; the first export creates the
    repository. Files removed in private are removed in public. The script never pushes
